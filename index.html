@@ -644,17 +644,19 @@ function renderGallery() {
 
   grid.innerHTML = gallerySkills.map((s, i) => {
     const icon = s.icon || randomIcon();
+    if (!s.icon) { api().update_gallery_skill(s.path, 'icon', icon); s.icon = icon; }
     const desc = s.description || '';
     const agents = s.agents || [];
+    const safePath = jsesc(s.path);
     const badgeHtml = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
-    return `<div class="card" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${esc(s.path)}')">
-      <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${esc(s.path)}', this)">${icon}</div>
+    return `<div class="card" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')">
+      <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
       <div class="card-desc">${esc(desc)}</div>
       <div class="card-badges">${badgeHtml}</div>
       <div class="card-actions-row">
-        <button class="btn-link" onclick="event.stopPropagation(); api().open_in_explorer('${esc(s.path)}')">Open</button>
-        <button class="btn-link" onclick="event.stopPropagation(); deleteGalleryCard('${esc(s.path)}')" style="color:var(--danger)">Remove</button>
+        <button class="btn-link" onclick="event.stopPropagation(); api().open_in_explorer('${safePath}')">Open</button>
+        <button class="btn-link" onclick="event.stopPropagation(); deleteGalleryCard('${safePath}')" style="color:var(--danger)">Remove</button>
       </div>
     </div>`;
   }).join('');
@@ -792,6 +794,11 @@ function esc(s) {
   const div = document.createElement('div');
   div.appendChild(document.createTextNode(s));
   return div.innerHTML;
+}
+
+function jsesc(s) {
+  // Escape backslashes for JavaScript string context (e.g. inside onclick="...")
+  return s.replace(/\\/g, '\\\\');
 }
 
 async function updateUIText() {
