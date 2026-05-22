@@ -265,6 +265,92 @@ body {
   display: flex; align-items: center; justify-content: center;
   height: 80px; color: var(--text-secondary); font-size: 12px;
 }
+
+/* ── Gallery / Card Grid ────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  padding-bottom: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-color: var(--border);
+}
+.card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--bg-hover);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  transition: background 120ms ease;
+}
+
+.card-name {
+  font-size: 13px; font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 12px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.card-desc {
+  font-size: 11px; color: var(--text-secondary);
+  margin-top: 4px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+  min-height: 33px;
+}
+
+.card-badges {
+  display: flex; gap: 4px; margin-top: 10px;
+}
+
+.card-badge {
+  font-size: 9px; font-weight: 500;
+  padding: 0 6px; height: 18px; line-height: 18px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.card-actions-row {
+  display: flex; gap: 4px; margin-top: 10px; opacity: 0;
+  transition: opacity 120ms ease;
+}
+.card:hover .card-actions-row { opacity: 1; }
+
+/* ── Icon Picker ───────────────────────── */
+.icon-picker {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+}
+.icon-pick {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: transparent;
+  font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.icon-pick:hover { border-color: var(--accent); background: var(--bg-hover); }
+.icon-pick.active { border-color: var(--accent); background: var(--bg-selected); }
 </style>
 </head>
 <body>
@@ -273,6 +359,8 @@ body {
     <div class="sidebar-title" id="sidebarTitle">Skill Manager</div>
     <button class="nav-btn active" data-agent="claude" onclick="switchAgent('claude')">Claude Code</button>
     <button class="nav-btn" data-agent="hermes" onclick="switchAgent('hermes')">Hermes</button>
+    <div class="sidebar-sep"></div>
+    <button class="nav-btn nav-gallery" data-agent="gallery" onclick="switchAgent('gallery')" id="navGallery">Gallery</button>
     <div class="sidebar-spacer"></div>
     <button class="gear-btn" id="gearBtn" onclick="openSettings()" title="Settings">&#9881;</button>
   </nav>
@@ -299,6 +387,17 @@ body {
           <button class="btn-link" id="btnRefresh" onclick="refreshPlugins()">Refresh</button>
         </div>
       </div>
+    </div>
+    <div id="galleryView" style="display:none; flex:1; flex-direction:column; padding: 0 4px 16px; overflow-y: auto;">
+      <div id="galleryHeader" style="display:flex; align-items:center; justify-content:space-between; padding:14px 8px 16px;">
+        <div>
+          <div style="font-size:18px; font-weight:600;" id="galleryTitle">Skill Gallery</div>
+          <div style="font-size:11px; color:var(--text-secondary); margin-top:1px;" id="galleryMeta">0 skills</div>
+        </div>
+        <button class="btn-primary" id="btnGalleryAdd" onclick="openGalleryAddDialog()">Add to Gallery</button>
+      </div>
+      <div class="card-grid" id="cardGrid"></div>
+      <div class="empty-state" id="galleryEmpty" style="display:none; margin-top:40px;">No skills in gallery yet</div>
     </div>
   </main>
 </div>
@@ -344,9 +443,12 @@ body {
 <script>
 // ── State ───────────────────────────────
 let state = { agent: 'claude', skills: [], plugins: [], language: 'en', appearance_mode: 'Light' };
-let selectedSkillIdx = -1, selectedPluginIdx = -1;
+let gallerySkills = [];
+let selectedSkillIdx = -1, selectedPluginIdx = -1, selectedCardIdx = -1;
 let addDialogType = 'skill';
 let pendingLang = null, pendingTheme = null;
+let editingIconPath = null;
+const ICON_POOL = ['🧠','🔧','📦','⚡','🎯','🔮','🛠️','💡','🚀','✨','🔌','📋','🔍','📡','🔄','⭐'];
 
 function api() {
   if (window._api) return window._api;
@@ -415,9 +517,36 @@ function selectPlugin(e, idx) {
 
 // ── Actions ─────────────────────────────
 async function switchAgent(agent) {
-  state = await api().switch_agent(agent);
-  applyTheme(state.appearance_mode);
-  render(state);
+  if (agent === 'gallery') {
+    state.agent = 'gallery';
+    const gs = await api().get_gallery_state();
+    gallerySkills = gs.skills;
+    applyTheme(gs.appearance_mode);
+    state.language = gs.language;
+    state.appearance_mode = gs.appearance_mode;
+    showGalleryView();
+    renderGallery();
+  } else {
+    state = await api().switch_agent(agent);
+    applyTheme(state.appearance_mode);
+    hideGalleryView();
+    render(state);
+  }
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.agent === agent);
+  });
+}
+
+function showGalleryView() {
+  document.getElementById('panels').style.display = 'none';
+  document.getElementById('header').style.display = 'none';
+  document.getElementById('galleryView').style.display = 'flex';
+}
+
+function hideGalleryView() {
+  document.getElementById('panels').style.display = 'flex';
+  document.getElementById('header').style.display = 'block';
+  document.getElementById('galleryView').style.display = 'none';
 }
 
 async function openAddDialog(type) {
@@ -447,6 +576,11 @@ async function confirmAdd() {
   let result;
   if (addDialogType === 'skill') {
     result = await api().add_skill(path);
+  } else if (addDialogType === 'plugin') {
+    result = await api().add_plugin(path);
+  } else if (addDialogType === 'gallery') {
+    const desc = document.getElementById('galleryDescInput')?.value || '';
+    result = await api().add_gallery_skill(path, desc);
   } else {
     result = await api().add_plugin(path);
   }
@@ -455,6 +589,10 @@ async function confirmAdd() {
     input.classList.add('error');
     error.textContent = result.error;
     error.style.display = 'block';
+  } else if (addDialogType === 'gallery') {
+    closeAddModal();
+    gallerySkills = result;
+    renderGallery();
   } else {
     closeAddModal();
     render(result);
@@ -486,6 +624,121 @@ async function refreshPlugins() {
 
 function openSkill(idx) { api().open_in_explorer(state.skills[idx].path); }
 function openPlugin(idx) { api().open_in_explorer(state.plugins[idx].path); }
+
+// ── Gallery Functions ─────────────────────
+function randomIcon() { return ICON_POOL[Math.floor(Math.random() * ICON_POOL.length)]; }
+
+function renderGallery() {
+  const grid = document.getElementById('cardGrid');
+  const meta = document.getElementById('galleryMeta');
+  const empty = document.getElementById('galleryEmpty');
+  selectedCardIdx = -1;
+
+  meta.textContent = `${gallerySkills.length} skills`;
+  if (gallerySkills.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'flex';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = gallerySkills.map((s, i) => {
+    const icon = s.icon || randomIcon();
+    const desc = s.description || '';
+    const agents = s.agents || [];
+    const badgeHtml = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
+    return `<div class="card" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${esc(s.path)}')">
+      <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${esc(s.path)}', this)">${icon}</div>
+      <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
+      <div class="card-desc">${esc(desc)}</div>
+      <div class="card-badges">${badgeHtml}</div>
+      <div class="card-actions-row">
+        <button class="btn-link" onclick="event.stopPropagation(); api().open_in_explorer('${esc(s.path)}')">Open</button>
+        <button class="btn-link" onclick="event.stopPropagation(); deleteGalleryCard('${esc(s.path)}')" style="color:var(--danger)">Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectCard(e, idx) {
+  e.stopPropagation();
+  selectedCardIdx = idx;
+  document.querySelectorAll('.card.selected').forEach(el => el.classList.remove('selected'));
+  const el = document.querySelector(`.card[data-index="${idx}"]`);
+  if (el) el.classList.add('selected');
+}
+
+async function openGalleryAddDialog() {
+  addDialogType = 'gallery';
+  const title = document.getElementById('addModalTitle');
+  const input = document.getElementById('addModalInput');
+  const error = document.getElementById('addModalError');
+  title.textContent = t('gallery.add');
+  input.placeholder = t('gallery.desc_placeholder');
+  input.value = '';
+  input.classList.remove('error');
+  error.style.display = 'none';
+
+  // Add description field
+  let descRow = document.getElementById('galleryDescRow');
+  if (!descRow) {
+    descRow = document.createElement('div');
+    descRow.id = 'galleryDescRow';
+    descRow.style.marginTop = '8px';
+    const descInput = document.createElement('input');
+    descInput.type = 'text'; descInput.id = 'galleryDescInput';
+    descInput.placeholder = t('gallery.desc_placeholder');
+    descInput.style.cssText = 'width:100%;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-input);color:var(--text-primary);font-size:12px;font-family:var(--font-sans);outline:none;';
+    descInput.addEventListener('focus', () => descInput.style.borderColor = 'var(--accent)');
+    descInput.addEventListener('blur', () => descInput.style.borderColor = 'var(--border)');
+    descRow.appendChild(descInput);
+    document.getElementById('addModalInput').parentNode.insertBefore(descRow, document.getElementById('addModalInput').nextSibling);
+  }
+  document.getElementById('galleryDescInput').value = '';
+  document.getElementById('addModal').classList.add('show');
+  setTimeout(() => input.focus(), 100);
+}
+
+async function pickIconPrompt(path, el) {
+  editingIconPath = path;
+  // Show icon picker in a simple modal or dropdown
+  let picker = document.getElementById('iconPickerModal');
+  if (!picker) {
+    picker = document.createElement('div');
+    picker.id = 'iconPickerModal';
+    picker.className = 'modal-overlay';
+    picker.innerHTML = `<div class="modal" style="width:320px">
+      <h3 id="iconPickerTitle">Choose Icon</h3>
+      <div class="icon-picker" id="iconPickerGrid">${ICON_POOL.map(ico => `<button class="icon-pick" data-icon="${ico}" onclick="setGalleryIcon('${ico}')">${ico}</button>`).join('')}</div>
+      <div class="modal-actions">
+        <button class="btn-link" onclick="closeIconPicker()">Cancel</button>
+      </div>
+    </div>`;
+    document.body.appendChild(picker);
+  }
+  document.getElementById('iconPickerTitle').textContent = t('gallery.edit_icon');
+  document.getElementById('iconPickerModal').classList.add('show');
+}
+
+function closeIconPicker() {
+  document.getElementById('iconPickerModal').classList.remove('show');
+  editingIconPath = null;
+}
+
+async function setGalleryIcon(icon) {
+  if (editingIconPath) {
+    await api().update_gallery_skill(editingIconPath, 'icon', icon);
+    gallerySkills = await api().get_gallery_state();
+    renderGallery();
+  }
+  closeIconPicker();
+}
+
+async function deleteGalleryCard(path) {
+  gallerySkills = await api().remove_gallery_skill(path);
+  renderGallery();
+}
+
 
 // ── Settings ────────────────────────────
 function openSettings() {
@@ -567,6 +820,12 @@ async function updateUIText() {
   document.getElementById('settingsCancelBtn').textContent = tr['settings.cancel'];
   document.getElementById('addModalCancel').textContent = tr['settings.cancel'];
   document.getElementById('addModalConfirm').textContent = tr['add_skill'];
+  document.getElementById('navGallery').textContent = tr['nav.gallery'];
+  document.getElementById('galleryTitle').textContent = tr['gallery.title'];
+  document.getElementById('galleryEmpty').textContent = tr['gallery.empty'];
+  document.getElementById('btnGalleryAdd').textContent = tr['gallery.add'];
+  const iconTitle = document.getElementById('iconPickerTitle');
+  if (iconTitle) iconTitle.textContent = tr['gallery.edit_icon'];
 }
 
 async function waitForApi() {
@@ -589,10 +848,11 @@ async function init() {
 
   // Global click to deselect
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.item')) {
+    if (!e.target.closest('.item') && !e.target.closest('.card')) {
       selectedSkillIdx = -1;
       selectedPluginIdx = -1;
-      document.querySelectorAll('.item.selected').forEach(el => el.classList.remove('selected'));
+      selectedCardIdx = -1;
+      document.querySelectorAll('.item.selected, .card.selected').forEach(el => el.classList.remove('selected'));
     }
   });
 

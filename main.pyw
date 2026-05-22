@@ -19,6 +19,10 @@ TR = {
         "settings.title": "Settings", "settings.language": "Language",
         "settings.appearance": "Appearance", "settings.light": "Light",
         "settings.dark": "Dark", "settings.save": "Save", "settings.cancel": "Cancel",
+        "nav.gallery": "Gallery", "gallery.title": "Skill Gallery",
+        "gallery.empty": "No skills in gallery yet", "gallery.add": "Add to Gallery",
+        "gallery.desc_placeholder": "Short description (optional)",
+        "gallery.edit_icon": "Change Icon",
         "dlg.add_skill": "Add Skill", "dlg.add_skill_prompt": "Paste skill directory path",
         "dlg.add_plugin": "Add Plugin", "dlg.add_plugin_prompt": "Paste plugin directory path",
         "err.invalid_skill": "Not a valid skill directory (missing SKILL.md)",
@@ -37,6 +41,10 @@ TR = {
         "settings.title": "设置", "settings.language": "语言",
         "settings.appearance": "外观", "settings.light": "浅色",
         "settings.dark": "深色", "settings.save": "保存", "settings.cancel": "取消",
+        "nav.gallery": "Gallery", "gallery.title": "Skill 总览",
+        "gallery.empty": "暂无 skill", "gallery.add": "添加到总览",
+        "gallery.desc_placeholder": "简短描述（可选）",
+        "gallery.edit_icon": "更换图标",
         "dlg.add_skill": "添加 Skill", "dlg.add_skill_prompt": "粘贴 skill 目录路径",
         "dlg.add_plugin": "添加 Plugin", "dlg.add_plugin_prompt": "粘贴 plugin 目录路径",
         "err.invalid_skill": "不是有效的 skill 目录（缺少 SKILL.md）",
@@ -174,6 +182,67 @@ class SkillManager:
                 "source": "plugin", "plugin_path": plugin_path,
             })
 
+    # ── Global skills (gallery) ──────────────────────
+    def _ensure_global(self):
+        self.data.setdefault("global_skills", [])
+
+    def _sync_gallery(self):
+        """Auto-add skills from all agents into global_skills if missing."""
+        self._ensure_global()
+        existing = {s["path"] for s in self.data["global_skills"]}
+        for agent in ("claude", "hermes"):
+            for s in self.data[agent]["skills"]:
+                if s["path"] not in existing:
+                    self.data["global_skills"].append({
+                        "name": s["name"], "path": s["path"],
+                        "description": "", "icon": "",
+                        "agents": [agent],
+                    })
+                    existing.add(s["path"])
+                else:
+                    # update agents list
+                    for gs in self.data["global_skills"]:
+                        if gs["path"] == s["path"] and agent not in gs.get("agents", []):
+                            gs.setdefault("agents", []).append(agent)
+
+    def get_gallery_skills(self):
+        self._ensure_global()
+        self._sync_gallery()
+        self.save()
+        return self.data["global_skills"]
+
+    def add_gallery_skill(self, path, description=""):
+        path = os.path.normpath(path)
+        name = os.path.basename(path)
+        self._ensure_global()
+        for s in self.data["global_skills"]:
+            if s["path"] == path:
+                s["description"] = description or s["description"]
+                self.save()
+                return
+        self.data["global_skills"].append({
+            "name": name, "path": path,
+            "description": description, "icon": "",
+            "agents": [],
+        })
+        self.save()
+
+    def remove_gallery_skill(self, path):
+        self._ensure_global()
+        self.data["global_skills"] = [
+            s for s in self.data["global_skills"] if s["path"] != path
+        ]
+        self.save()
+
+    def update_gallery_skill(self, path, field, value):
+        self._ensure_global()
+        for s in self.data["global_skills"]:
+            if s["path"] == path:
+                s[field] = value
+                self.save()
+                return True
+        return False
+
 
 # ── API exposed to JavaScript ───────────────────────────
 class Api:
@@ -234,6 +303,26 @@ class Api:
 
     def open_in_explorer(self, path):
         open_explorer(path)
+
+    # ── Gallery ──────────────────────────────────────
+    def get_gallery_state(self):
+        skills = self.manager.get_gallery_skills()
+        return {"skills": skills, "language": self.manager.language,
+                "appearance_mode": self.manager.appearance_mode}
+
+    def add_gallery_skill(self, path, description=""):
+        if not os.path.isdir(path):
+            return {"error": self.t("err.invalid_path")}
+        self.manager.add_gallery_skill(path, description)
+        return self.manager.get_gallery_skills()
+
+    def remove_gallery_skill(self, path):
+        self.manager.remove_gallery_skill(path)
+        return self.manager.get_gallery_skills()
+
+    def update_gallery_skill(self, path, field, value):
+        self.manager.update_gallery_skill(path, field, value)
+        return self.manager.get_gallery_skills()
 
     def t(self, key):
         return TR.get(self.manager.language, TR["en"]).get(key, key)
