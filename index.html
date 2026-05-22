@@ -50,31 +50,71 @@ body {
 }
 
 /* ── Layout ───────────────────────────── */
-#app { display: flex; height: 100vh; }
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ── Top Bar ──────────────────────────── */
+#topbar {
+  display: flex; align-items: center;
+  height: 42px; min-height: 42px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  gap: 0;
+}
+.topbar-side {
+  width: 158px; min-width: 158px;
+  display: flex; align-items: center;
+}
+.topbar-side span {
+  font-size: 11px; font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+.topbar-main {
+  flex: 1; display: flex; align-items: center; gap: 12px;
+  padding-left: 4px;
+}
+.topbar-main .agent-name {
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+}
+.topbar-main .agent-meta {
+  font-size: 10px; color: var(--text-secondary);
+}
+
+.gear-btn {
+  width: 28px; height: 28px;
+  border: none; border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.gear-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* ── Body ─────────────────────────────── */
+#body {
+  flex: 1; display: flex; overflow: hidden;
+}
 
 #sidebar {
   width: 170px; min-width: 170px;
   background: var(--bg-sidebar);
   display: flex; flex-direction: column;
-  padding: 0 12px;
+  padding: 8px 12px 12px;
   border-right: 1px solid var(--border);
 }
 
 #content {
   flex: 1;
   display: flex; flex-direction: column;
-  padding: 0 16px 16px;
+  padding: 12px 16px 16px;
   overflow: hidden;
 }
 
 /* ── Sidebar ──────────────────────────── */
-.sidebar-title {
-  font-size: 12px; font-weight: 600;
-  color: var(--text-secondary);
-  padding: 18px 8px 20px;
-  letter-spacing: 0.02em;
-}
-
 .nav-btn {
   width: 100%; height: 32px;
   border: none; border-radius: var(--radius-sm);
@@ -89,31 +129,12 @@ body {
 .nav-btn:hover { background: var(--bg-hover); }
 .nav-btn.active { background: var(--bg-selected); color: var(--accent); font-weight: 500; }
 
+.nav-gallery { margin-top: 0; }
+
 .sidebar-sep {
   height: 1px; background: var(--border);
-  margin: auto 4px 10px;
+  margin: 8px 4px;
 }
-
-.sidebar-spacer { flex: 1; }
-
-.gear-btn {
-  width: 32px; height: 32px;
-  border: none; border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 16px;
-  cursor: pointer;
-  margin: 0 0 12px 4px;
-  transition: background 120ms ease, color 120ms ease;
-  display: flex; align-items: center; justify-content: center;
-  align-self: flex-start;
-}
-.gear-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-
-/* ── Header ───────────────────────────── */
-#header { padding: 14px 0 10px; }
-#header .agent-name { font-size: 18px; font-weight: 600; color: var(--text-primary); }
-#header .agent-meta { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
 
 /* ── Panels ───────────────────────────── */
 #panels { flex: 1; display: flex; gap: 12px; min-height: 0; }
@@ -355,21 +376,27 @@ body {
 </head>
 <body>
 <div id="app" class="light">
-  <nav id="sidebar">
-    <div class="sidebar-title" id="sidebarTitle">Skill Manager</div>
-    <button class="nav-btn active" data-agent="claude" onclick="switchAgent('claude')">Claude Code</button>
-    <button class="nav-btn" data-agent="hermes" onclick="switchAgent('hermes')">Hermes</button>
-    <div class="sidebar-sep"></div>
-    <button class="nav-btn nav-gallery" data-agent="gallery" onclick="switchAgent('gallery')" id="navGallery">Gallery</button>
-    <div class="sidebar-spacer"></div>
-    <button class="gear-btn" id="gearBtn" onclick="openSettings()" title="Settings">&#9881;</button>
-  </nav>
-  <main id="content">
-    <div id="header">
-      <div class="agent-name" id="headerName">Claude Code</div>
-      <div class="agent-meta" id="headerMeta">0 skills · 0 plugins</div>
+  <!-- Unified top bar -->
+  <div id="topbar">
+    <div class="topbar-side">
+      <span id="sidebarTitle">Skill Manager</span>
     </div>
-    <div id="panels">
+    <div class="topbar-main" id="header">
+      <span id="headerName">Claude Code</span>
+      <span id="headerMeta">0 skills · 0 plugins</span>
+    </div>
+    <button class="gear-btn" id="gearBtn" onclick="openSettings()" title="Settings">&#9881;</button>
+  </div>
+  <!-- Body -->
+  <div id="body">
+    <nav id="sidebar">
+      <button class="nav-btn active" data-agent="claude" onclick="switchAgent('claude')">Claude Code</button>
+      <button class="nav-btn" data-agent="hermes" onclick="switchAgent('hermes')">Hermes</button>
+      <div class="sidebar-sep"></div>
+      <button class="nav-btn nav-gallery" data-agent="gallery" onclick="switchAgent('gallery')" id="navGallery">Gallery</button>
+    </nav>
+    <main id="content">
+      <div id="panels">
       <div class="panel">
         <div class="panel-header"><span id="skillsLabel">Skills</span></div>
         <div class="panel-list" id="skillList"></div>
@@ -389,10 +416,10 @@ body {
       </div>
     </div>
     <div id="galleryView" style="display:none; flex:1; flex-direction:column; padding: 0 4px 16px; overflow-y: auto;">
-      <div id="galleryHeader" style="display:flex; align-items:center; justify-content:space-between; padding:14px 8px 16px;">
-        <div>
-          <div style="font-size:18px; font-weight:600;" id="galleryTitle">Skill Gallery</div>
-          <div style="font-size:11px; color:var(--text-secondary); margin-top:1px;" id="galleryMeta">0 skills</div>
+      <div id="galleryHeader" style="display:flex; align-items:center; justify-content:space-between; padding:0 0 12px;">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font-size:14px;font-weight:600" id="galleryTitle">Skill Gallery</div>
+          <div style="font-size:10px;color:var(--text-secondary)" id="galleryMeta">0 skills</div>
         </div>
         <button class="btn-primary" id="btnGalleryAdd" onclick="openGalleryAddDialog()">Add to Gallery</button>
       </div>
@@ -545,7 +572,7 @@ function showGalleryView() {
 
 function hideGalleryView() {
   document.getElementById('panels').style.display = 'flex';
-  document.getElementById('header').style.display = 'block';
+  document.getElementById('header').style.display = 'flex';
   document.getElementById('galleryView').style.display = 'none';
 }
 
