@@ -65,13 +65,11 @@ body {
   display: flex; align-items: center;
 }
 .topbar-side span {
-  font-size: 11px; font-weight: 500;
-  color: var(--text-secondary);
-  letter-spacing: 0.02em;
+  font-size: 14px;
 }
 .topbar-main {
   flex: 1; display: flex; align-items: center; gap: 12px;
-  padding-left: 4px;
+  padding-left: 16px;
 }
 .topbar-main .agent-name {
   font-size: 13px; font-weight: 700; color: var(--text-primary);
@@ -395,7 +393,7 @@ body {
   <!-- Unified top bar (frameless drag region) -->
   <div id="topbar">
     <div class="topbar-side" style="-webkit-app-region:drag">
-      <span id="sidebarTitle">Skill Manager</span>
+      <span id="sidebarTitle">🧠</span>
     </div>
     <div class="topbar-main" id="header" style="-webkit-app-region:drag">
       <span id="headerName" class="agent-name">Claude Code</span>
@@ -853,7 +851,7 @@ async function updateUIText() {
   const tr = await api().get_translations(state.language);
   window._tr = { [state.language]: tr };
 
-  document.getElementById('sidebarTitle').textContent = tr['title'];
+  // sidebarTitle is a static emoji, not translated
   document.querySelectorAll('.nav-btn').forEach(b => {
     if (b.dataset.agent === 'claude') b.textContent = tr['nav.claude'];
     if (b.dataset.agent === 'hermes') b.textContent = tr['nav.hermes'];
