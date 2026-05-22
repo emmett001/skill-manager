@@ -352,6 +352,19 @@ class Api:
         self.manager._ensure_global()
         return list(reversed(self.manager.data.get("deleted_history", [])))
 
+    def minimize_window(self):
+        webview.windows[0].minimize()
+
+    def maximize_window(self):
+        w = webview.windows[0]
+        if hasattr(w, 'is_maximized') and w.is_maximized():
+            w.restore()
+        else:
+            w.maximize()
+
+    def close_window(self):
+        webview.windows[0].destroy()
+
     def t(self, key):
         return TR.get(self.manager.language, TR["en"]).get(key, key)
 
@@ -384,5 +397,6 @@ if __name__ == "__main__":
         width=W, height=H,
         x=x, y=y,
         min_size=(900, 560),
+        frameless=True,
     )
     webview.start()

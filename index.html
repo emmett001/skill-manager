@@ -94,6 +94,23 @@ body {
 }
 .gear-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 
+.win-ctrls {
+  display: flex; gap: 2px; flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+.win-ctrls button {
+  width: 32px; height: 28px;
+  border: none; border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px; font-family: 'Segoe MDL2 Assets', 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 100ms ease, color 100ms ease;
+}
+.win-ctrls button:hover { background: var(--bg-hover); color: var(--text-primary); }
+.win-ctrls .win-close:hover { background: #E5484D; color: #FFF; }
+
 /* ── Body ─────────────────────────────── */
 #body {
   flex: 1; display: flex; overflow: hidden;
@@ -376,16 +393,21 @@ body {
 </head>
 <body>
 <div id="app" class="light">
-  <!-- Unified top bar -->
+  <!-- Unified top bar (frameless drag region) -->
   <div id="topbar">
-    <div class="topbar-side">
+    <div class="topbar-side" style="-webkit-app-region:drag">
       <span id="sidebarTitle">Skill Manager</span>
     </div>
-    <div class="topbar-main" id="header">
+    <div class="topbar-main" id="header" style="-webkit-app-region:drag">
       <span id="headerName">Claude Code</span>
       <span id="headerMeta">0 skills · 0 plugins</span>
     </div>
     <button class="gear-btn" id="gearBtn" onclick="openSettings()" title="Settings">&#9881;</button>
+    <div class="win-ctrls">
+      <button onclick="api().minimize_window()" title="Minimize">&#xE921;</button>
+      <button onclick="api().maximize_window()" title="Maximize">&#xE922;</button>
+      <button class="win-close" onclick="api().close_window()" title="Close">&#xE8BB;</button>
+    </div>
   </div>
   <!-- Body -->
   <div id="body">
