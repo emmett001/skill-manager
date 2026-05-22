@@ -101,11 +101,12 @@ body {
   border: none; border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 18px; line-height: 32px;
+  font-size: 16px;
   cursor: pointer;
-  margin: 0 auto 10px;
+  margin: 0 0 12px 4px;
   transition: background 120ms ease, color 120ms ease;
   display: flex; align-items: center; justify-content: center;
+  align-self: flex-start;
 }
 .gear-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 
@@ -347,7 +348,7 @@ let selectedSkillIdx = -1, selectedPluginIdx = -1;
 let addDialogType = 'skill';
 let pendingLang = null, pendingTheme = null;
 
-const api = window.pywebview.api;
+let api = null;
 
 // ── Render ──────────────────────────────
 function render(s) {
@@ -566,6 +567,7 @@ async function updateUIText() {
 
 // ── Init ────────────────────────────────
 async function init() {
+  api = window.pywebview.api;
   state = await api.get_state();
   const tr = await api.get_translations(state.language);
   window._tr = { [state.language]: tr };
