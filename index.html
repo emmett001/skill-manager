@@ -348,7 +348,11 @@ let selectedSkillIdx = -1, selectedPluginIdx = -1;
 let addDialogType = 'skill';
 let pendingLang = null, pendingTheme = null;
 
-let api = null;
+function api() {
+  if (window._api) return window._api;
+  window._api = window.pywebview?.api ?? null;
+  return window._api;
+}
 
 // ── Render ──────────────────────────────
 function render(s) {
@@ -411,7 +415,7 @@ function selectPlugin(e, idx) {
 
 // ── Actions ─────────────────────────────
 async function switchAgent(agent) {
-  state = await api.switch_agent(agent);
+  state = await api().switch_agent(agent);
   applyTheme(state.appearance_mode);
   render(state);
 }
@@ -442,9 +446,9 @@ async function confirmAdd() {
 
   let result;
   if (addDialogType === 'skill') {
-    result = await api.add_skill(path);
+    result = await api().add_skill(path);
   } else {
-    result = await api.add_plugin(path);
+    result = await api().add_plugin(path);
   }
 
   if (result.error) {
@@ -464,24 +468,24 @@ async function deleteSelectedSkill() {
     alert(t('info.plugin_skill'));
     return;
   }
-  const result = await api.delete_skill(selectedSkillIdx);
+  const result = await api().delete_skill(selectedSkillIdx);
   if (!result.error) render(result);
 }
 
 async function deleteSelectedPlugin() {
   if (selectedPluginIdx < 0) return;
   if (!confirm(t('confirm.del_plugin'))) return;
-  const result = await api.delete_plugin(selectedPluginIdx);
+  const result = await api().delete_plugin(selectedPluginIdx);
   if (!result.error) render(result);
 }
 
 async function refreshPlugins() {
-  const result = await api.refresh_plugins();
+  const result = await api().refresh_plugins();
   if (!result.error) render(result);
 }
 
-function openSkill(idx) { api.open_in_explorer(state.skills[idx].path); }
-function openPlugin(idx) { api.open_in_explorer(state.plugins[idx].path); }
+function openSkill(idx) { api().open_in_explorer(state.skills[idx].path); }
+function openPlugin(idx) { api().open_in_explorer(state.plugins[idx].path); }
 
 // ── Settings ────────────────────────────
 function openSettings() {
@@ -504,8 +508,8 @@ async function saveSettings() {
   try {
     const lang = pendingLang || state.language;
     const theme = pendingTheme || state.appearance_mode;
-    await api.set_appearance(theme);
-    await api.set_language(lang);
+    await api().set_appearance(theme);
+    await api().set_language(lang);
     state.language = lang;
     state.appearance_mode = theme;
     applyTheme(theme);
@@ -538,7 +542,7 @@ function esc(s) {
 }
 
 async function updateUIText() {
-  const tr = await api.get_translations(state.language);
+  const tr = await api().get_translations(state.language);
   window._tr = { [state.language]: tr };
 
   document.getElementById('sidebarTitle').textContent = tr['title'];
@@ -565,11 +569,19 @@ async function updateUIText() {
   document.getElementById('addModalConfirm').textContent = tr['add_skill'];
 }
 
+async function waitForApi() {
+  for (let i = 0; i < 50; i++) {
+    if (window.pywebview?.api) return;
+    await new Promise(r => setTimeout(r, 100));
+  }
+  throw new Error('pywebview bridge not available after 5s');
+}
+
 // ── Init ────────────────────────────────
 async function init() {
-  api = window.pywebview.api;
-  state = await api.get_state();
-  const tr = await api.get_translations(state.language);
+  await waitForApi();
+  state = await api().get_state();
+  const tr = await api().get_translations(state.language);
   window._tr = { [state.language]: tr };
   applyTheme(state.appearance_mode);
   updateUIText();
