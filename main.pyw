@@ -346,7 +346,7 @@ def get_center(win_w, win_h):
 
 
 if __name__ == "__main__":
-    W, H = 860, 500
+    W, H = 1400, 900
     x, y = get_center(W, H)
     api = Api()
     window = webview.create_window(
@@ -355,6 +355,6 @@ if __name__ == "__main__":
         js_api=api,
         width=W, height=H,
         x=x, y=y,
-        min_size=(720, 380),
+        min_size=(900, 560),
     )
     webview.start()
