@@ -673,8 +673,8 @@ async function openGalleryAddDialog() {
   const title = document.getElementById('addModalTitle');
   const input = document.getElementById('addModalInput');
   const error = document.getElementById('addModalError');
-  title.textContent = t('gallery.add');
-  input.placeholder = t('gallery.desc_placeholder');
+  title.textContent = t('gallery.add_title');
+  input.placeholder = t('gallery.path_placeholder');
   input.value = '';
   input.classList.remove('error');
   error.style.display = 'none';
@@ -823,7 +823,7 @@ async function updateUIText() {
   document.getElementById('navGallery').textContent = tr['nav.gallery'];
   document.getElementById('galleryTitle').textContent = tr['gallery.title'];
   document.getElementById('galleryEmpty').textContent = tr['gallery.empty'];
-  document.getElementById('btnGalleryAdd').textContent = tr['gallery.add'];
+  document.getElementById('btnGalleryAdd').textContent = tr['gallery.add_btn'];
   const iconTitle = document.getElementById('iconPickerTitle');
   if (iconTitle) iconTitle.textContent = tr['gallery.edit_icon'];
 }
