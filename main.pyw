@@ -19,12 +19,13 @@ TR = {
         "settings.title": "Settings", "settings.language": "Language",
         "settings.appearance": "Appearance", "settings.light": "Light",
         "settings.dark": "Dark", "settings.save": "Save", "settings.cancel": "Cancel",
-        "nav.gallery": "Gallery", "gallery.title": "Skill Gallery",
-        "gallery.empty": "No skills in gallery yet", "gallery.add": "Add Skill to Gallery",
-        "gallery.add_btn": "Add Skill to Gallery", "gallery.add_title": "Add to Gallery",
+        "nav.gallery": "Overview", "gallery.title": "Skill Overview",
+        "gallery.empty": "No skills in gallery yet", "gallery.add": "Add Skill to Overview",
+        "gallery.add_btn": "Add Skill to Overview", "gallery.add_title": "Add to Overview",
         "gallery.path_placeholder": "Absolute path",
         "gallery.desc_placeholder": "Short description (optional)",
         "gallery.edit_icon": "Change Icon",
+        "gallery.deleted_history": "Delete History",
         "dlg.add_skill": "Add Skill", "dlg.add_skill_prompt": "Paste skill directory path",
         "dlg.add_plugin": "Add Plugin", "dlg.add_plugin_prompt": "Paste plugin directory path",
         "err.invalid_skill": "Not a valid skill directory (missing SKILL.md)",
@@ -43,12 +44,13 @@ TR = {
         "settings.title": "设置", "settings.language": "语言",
         "settings.appearance": "外观", "settings.light": "浅色",
         "settings.dark": "深色", "settings.save": "保存", "settings.cancel": "取消",
-        "nav.gallery": "Gallery", "gallery.title": "Skill 总览",
+        "nav.gallery": "总览", "gallery.title": "Skill 总览",
         "gallery.empty": "暂无 skill", "gallery.add": "添加skill至总览",
         "gallery.add_btn": "添加skill至总览", "gallery.add_title": "添加至总览",
         "gallery.path_placeholder": "绝对地址",
         "gallery.desc_placeholder": "简短描述（可选）",
         "gallery.edit_icon": "更换图标",
+        "gallery.deleted_history": "删除记录",
         "dlg.add_skill": "添加 Skill", "dlg.add_skill_prompt": "粘贴 skill 目录路径",
         "dlg.add_plugin": "添加 Plugin", "dlg.add_plugin_prompt": "粘贴 plugin 目录路径",
         "err.invalid_skill": "不是有效的 skill 目录（缺少 SKILL.md）",
@@ -189,13 +191,18 @@ class SkillManager:
     # ── Global skills (gallery) ──────────────────────
     def _ensure_global(self):
         self.data.setdefault("global_skills", [])
+        self.data.setdefault("removed_paths", {})
+        self.data.setdefault("deleted_history", [])
 
     def _sync_gallery(self):
-        """Auto-add skills from all agents into global_skills if missing."""
+        """Auto-add skills from all agents into global_skills, skipping user-removed ones."""
         self._ensure_global()
+        removed = self.data["removed_paths"]
         existing = {s["path"] for s in self.data["global_skills"]}
         for agent in ("claude", "hermes"):
             for s in self.data[agent]["skills"]:
+                if s["path"] in removed:
+                    continue
                 if s["path"] not in existing:
                     self.data["global_skills"].append({
                         "name": s["name"], "path": s["path"],
@@ -204,7 +211,6 @@ class SkillManager:
                     })
                     existing.add(s["path"])
                 else:
-                    # update agents list
                     for gs in self.data["global_skills"]:
                         if gs["path"] == s["path"] and agent not in gs.get("agents", []):
                             gs.setdefault("agents", []).append(agent)
@@ -219,6 +225,8 @@ class SkillManager:
         path = os.path.normpath(path)
         name = os.path.basename(path)
         self._ensure_global()
+        # Restore from removed_paths if previously deleted
+        self.data["removed_paths"].pop(path, None)
         for s in self.data["global_skills"]:
             if s["path"] == path:
                 s["description"] = description or s["description"]
@@ -233,9 +241,21 @@ class SkillManager:
 
     def remove_gallery_skill(self, path):
         self._ensure_global()
+        import datetime
+        skill = next((s for s in self.data["global_skills"] if s["path"] == path), None)
         self.data["global_skills"] = [
             s for s in self.data["global_skills"] if s["path"] != path
         ]
+        self.data["removed_paths"][path] = True
+        # Record deletion history
+        self.data["deleted_history"].append({
+            "name": skill["name"] if skill else os.path.basename(path),
+            "path": path,
+            "deleted_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        })
+        # Keep last 100 entries
+        if len(self.data["deleted_history"]) > 100:
+            self.data["deleted_history"] = self.data["deleted_history"][-100:]
         self.save()
 
     def update_gallery_skill(self, path, field, value):
@@ -327,6 +347,10 @@ class Api:
     def update_gallery_skill(self, path, field, value):
         self.manager.update_gallery_skill(path, field, value)
         return self.manager.get_gallery_skills()
+
+    def get_deleted_history(self):
+        self.manager._ensure_global()
+        return list(reversed(self.manager.data.get("deleted_history", [])))
 
     def t(self, key):
         return TR.get(self.manager.language, TR["en"]).get(key, key)
