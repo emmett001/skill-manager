@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+/* ── Reset & Base ──────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+
+:root, .light {
+  --bg-root: #F3F3F5;
+  --bg-sidebar: #ECECEE;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F2F2F4;
+  --bg-selected: #3B8ED018;
+  --bg-input: #F3F3F5;
+  --text-primary: #1A1A1A;
+  --text-secondary: #6E6E6E;
+  --border: #D4D4D4;
+  --accent: #3B8ED0;
+  --accent-hover: #3399DD;
+  --accent-text: #FFFFFF;
+  --danger: #E5484D;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 0 0 rgba(0,0,0,0.06);
+  --font-sans: "Segoe UI Variable", "Inter", "PingFang SC", -apple-system, sans-serif;
+}
+
+.dark {
+  --bg-root: #1E1E1E;
+  --bg-sidebar: #212121;
+  --bg-card: #252525;
+  --bg-hover: #2D2D2D;
+  --bg-selected: #3B8ED01E;
+  --bg-input: #2A2A2A;
+  --text-primary: #E4E4E7;
+  --text-secondary: #8A8A8E;
+  --border: #3A3A3A;
+  --shadow-sm: 0 1px 0 0 rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-root);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ── Layout ───────────────────────────── */
+#app { display: flex; height: 100vh; }
+
+#sidebar {
+  width: 150px; min-width: 150px;
+  background: var(--bg-sidebar);
+  display: flex; flex-direction: column;
+  padding: 0 12px;
+  border-right: 1px solid var(--border);
+}
+
+#content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  padding: 0 16px 16px;
+  overflow: hidden;
+}
+
+/* ── Sidebar ──────────────────────────── */
+.sidebar-title {
+  font-size: 12px; font-weight: 600;
+  color: var(--text-secondary);
+  padding: 18px 8px 20px;
+  letter-spacing: 0.02em;
+}
+
+.nav-btn {
+  width: 100%; height: 32px;
+  border: none; border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12.5px; font-family: var(--font-sans);
+  text-align: left; padding: 0 10px;
+  cursor: pointer;
+  margin-bottom: 1px;
+  transition: background 120ms ease;
+}
+.nav-btn:hover { background: var(--bg-hover); }
+.nav-btn.active { background: var(--bg-selected); color: var(--accent); font-weight: 500; }
+
+.sidebar-sep {
+  height: 1px; background: var(--border);
+  margin: auto 4px 10px;
+}
+
+.nav-settings {
+  width: 100%; height: 32px;
+  border: none; border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px; font-family: var(--font-sans);
+  text-align: left; padding: 0 10px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.nav-settings:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* ── Header ───────────────────────────── */
+#header { padding: 14px 0 10px; }
+#header .agent-name { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+#header .agent-meta { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+
+/* ── Panels ───────────────────────────── */
+#panels { flex: 1; display: flex; gap: 12px; min-height: 0; }
+
+.panel {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  min-height: 0;
+}
+
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px 8px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.panel-list {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding: 0 8px 4px;
+}
+
+.panel-actions {
+  display: flex; gap: 6px;
+  padding: 8px 14px 12px;
+  flex-shrink: 0;
+}
+
+/* ── Scrollbar ────────────────────────── */
+.panel-list::-webkit-scrollbar { width: 4px; }
+.panel-list::-webkit-scrollbar-track { background: transparent; }
+.panel-list::-webkit-scrollbar-thumb {
+  background: transparent; border-radius: 2px;
+}
+.panel-list:hover::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); }
+.panel-list::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.5); }
+
+/* ── Items ────────────────────────────── */
+.item {
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 120ms ease;
+  border-left: 3px solid transparent;
+  margin-bottom: 0;
+}
+.item:hover { background: var(--bg-hover); }
+.item.selected {
+  background: var(--bg-selected);
+  border-left-color: var(--accent);
+}
+
+.item-name {
+  font-size: 12px; font-weight: 500;
+  color: var(--text-primary);
+  display: flex; align-items: center; gap: 8px;
+}
+.item-path {
+  font-size: 10px; color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.item-badge {
+  font-size: 9px; font-weight: 500;
+  padding: 0 6px; height: 18px; line-height: 18px;
+  border-radius: 4px;
+  background: var(--bg-selected);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── Buttons ──────────────────────────── */
+.btn-primary {
+  height: 30px; padding: 0 14px;
+  border: none; border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--accent-text);
+  font-size: 12px; font-family: var(--font-sans); font-weight: 500;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+.btn-primary:hover { opacity: 0.88; }
+
+.btn-secondary {
+  height: 30px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-primary);
+  font-size: 12px; font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.btn-secondary:hover { background: var(--bg-hover); }
+.btn-secondary.danger { color: var(--danger); border-color: var(--danger); }
+
+.btn-link {
+  height: 28px; padding: 0 10px;
+  border: none; background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px; font-family: var(--font-sans);
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+.btn-link:hover { color: var(--text-primary); }
+
+/* ── Modal ────────────────────────────── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.3);
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: var(--bg-card); border-radius: var(--radius-md);
+  padding: 20px 24px; width: 440px; max-width: 90vw;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+.modal h3 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.modal input[type="text"] {
+  width: 100%; height: 34px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg-input); color: var(--text-primary);
+  font-size: 12.5px; font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 150ms ease;
+}
+.modal input[type="text"]:focus { border-color: var(--accent); }
+.modal input[type="text"].error { border-color: var(--danger); }
+.modal .error-msg { font-size: 11px; color: var(--danger); margin-top: 4px; display: none; }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* ── Settings ──────────────────────────── */
+.setting-block { margin-bottom: 14px; }
+.setting-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+.radio-group { display: flex; gap: 16px; }
+.radio-group label {
+  font-size: 12.5px; color: var(--text-primary);
+  display: flex; align-items: center; gap: 6px; cursor: pointer;
+}
+.radio-group input[type="radio"] { accent-color: var(--accent); }
+
+/* ── Empty State ──────────────────────── */
+.empty-state {
+  display: flex; align-items: center; justify-content: center;
+  height: 80px; color: var(--text-secondary); font-size: 12px;
+}
+</style>
+</head>
+<body>
+<div id="app" class="light">
+  <nav id="sidebar">
+    <div class="sidebar-title" id="sidebarTitle">Skill Manager</div>
+    <button class="nav-btn active" data-agent="claude" onclick="switchAgent('claude')">Claude Code</button>
+    <button class="nav-btn" data-agent="hermes" onclick="switchAgent('hermes')">Hermes</button>
+    <div class="sidebar-sep"></div>
+    <button class="nav-settings" id="navSettings" onclick="openSettings()">Settings</button>
+  </nav>
+  <main id="content">
+    <div id="header">
+      <div class="agent-name" id="headerName">Claude Code</div>
+      <div class="agent-meta" id="headerMeta">0 skills · 0 plugins</div>
+    </div>
+    <div id="panels">
+      <div class="panel">
+        <div class="panel-header"><span id="skillsLabel">Skills</span></div>
+        <div class="panel-list" id="skillList"></div>
+        <div class="panel-actions">
+          <button class="btn-primary" id="btnAddSkill" onclick="openAddDialog('skill')">Add Skill</button>
+          <button class="btn-secondary" id="btnDelSkill" onclick="deleteSelectedSkill()">Delete</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span id="pluginsLabel">Plugins</span></div>
+        <div class="panel-list" id="pluginList"></div>
+        <div class="panel-actions">
+          <button class="btn-primary" id="btnAddPlugin" onclick="openAddDialog('plugin')">Add Plugin</button>
+          <button class="btn-secondary" id="btnDelPlugin" onclick="deleteSelectedPlugin()">Delete</button>
+          <button class="btn-link" id="btnRefresh" onclick="refreshPlugins()">Refresh</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h3 id="addModalTitle">Add Skill</h3>
+    <input type="text" id="addModalInput" placeholder="C:\Users\...">
+    <div class="error-msg" id="addModalError"></div>
+    <div class="modal-actions">
+      <button class="btn-link" onclick="closeAddModal()" id="addModalCancel">Cancel</button>
+      <button class="btn-primary" onclick="confirmAdd()" id="addModalConfirm">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h3 id="settingsTitle">Settings</h3>
+    <div class="setting-block">
+      <div class="setting-label" id="settingsLangLabel">Language</div>
+      <div class="radio-group">
+        <label><input type="radio" name="lang" value="en" onchange="previewLanguage('en')"> English</label>
+        <label><input type="radio" name="lang" value="zh" onchange="previewLanguage('zh')"> 中文</label>
+      </div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label" id="settingsAppearanceLabel">Appearance</div>
+      <div class="radio-group">
+        <label><input type="radio" name="theme" value="Light" onchange="previewTheme('Light')" id="themeLight"> <span id="themeLightLabel">Light</span></label>
+        <label><input type="radio" name="theme" value="Dark" onchange="previewTheme('Dark')" id="themeDark"> <span id="themeDarkLabel">Dark</span></label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-link" onclick="closeSettings()" id="settingsCancelBtn">Cancel</button>
+      <button class="btn-primary" onclick="saveSettings()" id="settingsSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── State ───────────────────────────────
+let state = { agent: 'claude', skills: [], plugins: [], language: 'en', appearance_mode: 'Light' };
+let selectedSkillIdx = -1, selectedPluginIdx = -1;
+let addDialogType = 'skill';
+let pendingLang = null, pendingTheme = null;
+
+const api = window.pywebview.api;
+
+// ── Render ──────────────────────────────
+function render(s) {
+  state = s;
+  selectedSkillIdx = -1;
+  selectedPluginIdx = -1;
+
+  // Header
+  document.getElementById('headerName').textContent = state.agent === 'claude' ? 'Claude Code' : 'Hermes';
+  document.getElementById('headerMeta').textContent =
+    `${state.skills.length} skills · ${state.plugins.length} plugins`;
+
+  // Skills
+  const sl = document.getElementById('skillList');
+  if (state.skills.length === 0) {
+    sl.innerHTML = `<div class="empty-state">${t('empty.skills')}</div>`;
+  } else {
+    sl.innerHTML = state.skills.map((s, i) => `
+      <div class="item skill-item" data-index="${i}" onclick="selectSkill(event, ${i})" ondblclick="openSkill(${i})">
+        <div class="item-name">${esc(s.name)}<span class="item-badge">${s.source === 'plugin' ? t('src.plugin') : t('src.manual')}</span></div>
+        <div class="item-path" title="${esc(s.path)}">${esc(s.path)}</div>
+      </div>
+    `).join('');
+  }
+
+  // Plugins
+  const pl = document.getElementById('pluginList');
+  if (state.plugins.length === 0) {
+    pl.innerHTML = `<div class="empty-state">${t('empty.plugins')}</div>`;
+  } else {
+    pl.innerHTML = state.plugins.map((p, i) => `
+      <div class="item plugin-item" data-index="${i}" onclick="selectPlugin(event, ${i})" ondblclick="openPlugin(${i})">
+        <div class="item-name">${esc(p.name)}</div>
+        <div class="item-path" title="${esc(p.path)}">${esc(p.path)}</div>
+      </div>
+    `).join('');
+  }
+
+  // Sidebar active
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.agent === state.agent);
+  });
+}
+
+function selectSkill(e, idx) {
+  e.stopPropagation();
+  selectedSkillIdx = idx;
+  document.querySelectorAll('.skill-item').forEach(el => el.classList.remove('selected'));
+  const el = document.querySelector(`.skill-item[data-index="${idx}"]`);
+  if (el) el.classList.add('selected');
+}
+
+function selectPlugin(e, idx) {
+  e.stopPropagation();
+  selectedPluginIdx = idx;
+  document.querySelectorAll('.plugin-item').forEach(el => el.classList.remove('selected'));
+  const el = document.querySelector(`.plugin-item[data-index="${idx}"]`);
+  if (el) el.classList.add('selected');
+}
+
+// ── Actions ─────────────────────────────
+async function switchAgent(agent) {
+  state = await api.switch_agent(agent);
+  applyTheme(state.appearance_mode);
+  render(state);
+}
+
+async function openAddDialog(type) {
+  addDialogType = type;
+  const title = document.getElementById('addModalTitle');
+  const input = document.getElementById('addModalInput');
+  const error = document.getElementById('addModalError');
+  title.textContent = type === 'skill' ? t('dlg.add_skill') : t('dlg.add_plugin');
+  input.placeholder = type === 'skill' ? t('dlg.add_skill_prompt') : t('dlg.add_plugin_prompt');
+  input.value = '';
+  input.classList.remove('error');
+  error.style.display = 'none';
+  document.getElementById('addModal').classList.add('show');
+  setTimeout(() => input.focus(), 100);
+}
+
+function closeAddModal() {
+  document.getElementById('addModal').classList.remove('show');
+}
+
+async function confirmAdd() {
+  const input = document.getElementById('addModalInput');
+  const error = document.getElementById('addModalError');
+  const path = input.value.trim().replace(/^"|"$/g, '');
+  if (!path) return;
+
+  let result;
+  if (addDialogType === 'skill') {
+    result = await api.add_skill(path);
+  } else {
+    result = await api.add_plugin(path);
+  }
+
+  if (result.error) {
+    input.classList.add('error');
+    error.textContent = result.error;
+    error.style.display = 'block';
+  } else {
+    closeAddModal();
+    render(result);
+  }
+}
+
+async function deleteSelectedSkill() {
+  if (selectedSkillIdx < 0) return;
+  const skill = state.skills[selectedSkillIdx];
+  if (skill.source === 'plugin') {
+    alert(t('info.plugin_skill'));
+    return;
+  }
+  const result = await api.delete_skill(selectedSkillIdx);
+  if (!result.error) render(result);
+}
+
+async function deleteSelectedPlugin() {
+  if (selectedPluginIdx < 0) return;
+  if (!confirm(t('confirm.del_plugin'))) return;
+  const result = await api.delete_plugin(selectedPluginIdx);
+  if (!result.error) render(result);
+}
+
+async function refreshPlugins() {
+  const result = await api.refresh_plugins();
+  if (!result.error) render(result);
+}
+
+function openSkill(idx) { api.open_in_explorer(state.skills[idx].path); }
+function openPlugin(idx) { api.open_in_explorer(state.plugins[idx].path); }
+
+// ── Settings ────────────────────────────
+function openSettings() {
+  document.querySelector('input[name="lang"][value="' + state.language + '"]').checked = true;
+  document.querySelector('input[name="theme"][value="' + state.appearance_mode + '"]').checked = true;
+  pendingLang = null;
+  pendingTheme = null;
+  document.getElementById('settingsModal').classList.add('show');
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('show');
+  if (pendingTheme) applyTheme(state.appearance_mode);
+}
+
+function previewLanguage(lang) { pendingLang = lang; }
+function previewTheme(mode) { pendingTheme = mode; applyTheme(mode); }
+
+async function saveSettings() {
+  const lang = pendingLang || state.language;
+  const theme = pendingTheme || state.appearance_mode;
+  await api.set_appearance(theme);
+  const tr = await api.set_language(lang);
+  state.language = lang;
+  state.appearance_mode = theme;
+  applyTheme(theme);
+  updateUIText();
+  render(state);
+  closeSettings();
+}
+
+// ── Theme ───────────────────────────────
+function applyTheme(mode) {
+  const app = document.getElementById('app');
+  app.classList.remove('light', 'dark');
+  app.classList.add(mode === 'Dark' ? 'dark' : 'light');
+}
+
+// ── i18n Helpers ────────────────────────
+function t(key) {
+  const lang = state.language || 'en';
+  return (window._tr && window._tr[lang] && window._tr[lang][key]) || key;
+}
+
+function esc(s) {
+  const div = document.createElement('div');
+  div.appendChild(document.createTextNode(s));
+  return div.innerHTML;
+}
+
+async function updateUIText() {
+  const tr = await api.get_translations(state.language);
+  window._tr = { [state.language]: tr };
+
+  document.getElementById('sidebarTitle').textContent = tr['title'];
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.dataset.agent === 'claude') b.textContent = tr['nav.claude'];
+    if (b.dataset.agent === 'hermes') b.textContent = tr['nav.hermes'];
+  });
+  document.getElementById('navSettings').textContent = tr['nav.settings'];
+  document.getElementById('skillsLabel').textContent = tr['skills'];
+  document.getElementById('pluginsLabel').textContent = tr['plugins'];
+  document.getElementById('btnAddSkill').textContent = tr['add_skill'];
+  document.getElementById('btnDelSkill').textContent = tr['delete'];
+  document.getElementById('btnAddPlugin').textContent = tr['add_plugin'];
+  document.getElementById('btnDelPlugin').textContent = tr['delete'];
+  document.getElementById('btnRefresh').textContent = tr['refresh'];
+  document.getElementById('settingsTitle').textContent = tr['settings.title'];
+  document.getElementById('settingsLangLabel').textContent = tr['settings.language'];
+  document.getElementById('settingsAppearanceLabel').textContent = tr['settings.appearance'];
+  document.getElementById('themeLightLabel').textContent = tr['settings.light'];
+  document.getElementById('themeDarkLabel').textContent = tr['settings.dark'];
+  document.getElementById('settingsSaveBtn').textContent = tr['settings.save'];
+  document.getElementById('settingsCancelBtn').textContent = tr['settings.cancel'];
+  document.getElementById('addModalCancel').textContent = tr['settings.cancel'];
+  document.getElementById('addModalConfirm').textContent = tr['settings.save'];  // "Save" or "Add" — using Save for now, Chinese is 保存
+}
+
+// ── Init ────────────────────────────────
+async function init() {
+  state = await api.get_state();
+  const tr = await api.get_translations(state.language);
+  window._tr = { [state.language]: tr };
+  applyTheme(state.appearance_mode);
+  updateUIText();
+  render(state);
+
+  // Global click to deselect
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.item')) {
+      selectedSkillIdx = -1;
+      selectedPluginIdx = -1;
+      document.querySelectorAll('.item.selected').forEach(el => el.classList.remove('selected'));
+    }
+  });
+
+  // Escape to close modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAddModal();
+      closeSettings();
+    }
+    if (e.key === 'Enter' && document.getElementById('addModal').classList.contains('show')) {
+      confirmAdd();
+    }
+  });
+}
+
+init();
+</script>
+</body>
+</html>
