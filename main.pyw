@@ -245,14 +245,27 @@ def load_html():
         return f.read()
 
 
+def get_center(win_w, win_h):
+    """Return (x, y) to center a window of size win_w × win_h on the primary monitor."""
+    import tkinter as tk
+    root = tk.Tk()
+    root.withdraw()
+    screen_w = root.winfo_screenwidth()
+    screen_h = root.winfo_screenheight()
+    root.destroy()
+    return (screen_w - win_w) // 2, (screen_h - win_h) // 2
+
+
 if __name__ == "__main__":
+    W, H = 860, 500
+    x, y = get_center(W, H)
     api = Api()
     window = webview.create_window(
         title="Skill Manager",
         html=load_html(),
         js_api=api,
-        width=860,
-        height=500,
+        width=W, height=H,
+        x=x, y=y,
         min_size=(720, 380),
     )
     webview.start()
