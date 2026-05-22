@@ -61,15 +61,19 @@ body {
   gap: 0;
 }
 .topbar-side {
-  width: 158px; min-width: 158px;
-  display: flex; align-items: center; gap: 12px;
+  width: 230px; min-width: 230px;
+  display: flex; align-items: center; gap: 14px;
 }
 .topbar-emoji {
   font-size: 14px; flex-shrink: 0;
 }
 .topbar-menu {
-  font-size: 10.5px; color: var(--text-secondary);
+  font-size: 12px; color: var(--text-secondary);
   cursor: default; user-select: none;
+}
+.topbar-shortcut {
+  font-size: 10px; color: var(--text-secondary);
+  opacity: 0.5; margin-left: 1px;
 }
 .topbar-main {
   flex: 1;
@@ -111,7 +115,7 @@ body {
 }
 
 #sidebar {
-  width: 170px; min-width: 170px;
+  width: 230px; min-width: 230px;
   background: var(--bg-sidebar);
   display: flex; flex-direction: column;
   padding: 8px 12px 12px;
@@ -403,9 +407,9 @@ body {
   <div id="topbar">
     <div class="topbar-side" style="-webkit-app-region:drag">
       <span class="topbar-emoji">🧠</span>
-      <span class="topbar-menu">文件</span>
-      <span class="topbar-menu">编辑</span>
-      <span class="topbar-menu">查看</span>
+      <span class="topbar-menu">文件<span class="topbar-shortcut">F</span></span>
+      <span class="topbar-menu">编辑<span class="topbar-shortcut">E</span></span>
+      <span class="topbar-menu">查看<span class="topbar-shortcut">V</span></span>
     </div>
     <div class="topbar-main" style="-webkit-app-region:drag"></div>
     <button class="gear-btn" id="gearBtn" onclick="openSettings()" title="Settings">&#9881;</button>
