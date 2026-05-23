@@ -332,6 +332,23 @@ body {
 }
 .group-tab-add:hover { border-color: var(--accent); color: var(--accent); }
 
+/* ── Context Menu ─────────────────────── */
+.ctx-menu {
+  display: none; position: fixed; z-index: 200;
+  min-width: 160px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  padding: 4px; font-size: 12px;
+}
+.ctx-menu.show { display: block; }
+.ctx-item {
+  padding: 6px 10px; border-radius: 5px;
+  cursor: pointer; color: var(--text-primary);
+  transition: background 100ms ease;
+}
+.ctx-item:hover { background: var(--bg-hover); }
+.ctx-sep { height: 1px; background: var(--border); margin: 4px 0; }
+
 /* ── Empty State ──────────────────────── */
 .empty-state {
   display: flex; align-items: center; justify-content: center;
@@ -497,6 +514,7 @@ body {
       <div class="empty-state" id="galleryEmpty" style="display:none; margin-top:40px;">No skills in gallery yet</div>
     </div>
   </main>
+  <div class="ctx-menu" id="ctxMenu" onmouseleave="hideCtxMenu()"></div>
 </div>
 
 <!-- Add Modal -->
@@ -774,7 +792,7 @@ function renderGallery() {
     const agents = s.agents || [];
     const safePath = jsesc(s.path);
     const badgeHtml = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
-    return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})" ondragend="onDragEnd(event)">
+    return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" oncontextmenu="event.preventDefault();showCardContextMenu(event,'${safePath}')" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})" ondragend="onDragEnd(event)">
       <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
       <div class="card-desc" onclick="event.stopPropagation(); editDesc(event, '${safePath}')" oncontextmenu="event.preventDefault(); event.stopPropagation(); editDesc(event, '${safePath}')" title="Click or right-click to edit">${esc(desc) || '<span style="opacity:0.3">Add description...</span>'}</div>
@@ -970,6 +988,36 @@ async function deleteGalleryCard(path) {
   renderGallery();
 }
 
+function hideCtxMenu() {
+  document.getElementById('ctxMenu').classList.remove('show');
+}
+
+function showCardContextMenu(e, path) {
+  e.preventDefault();
+  e.stopPropagation();
+  const safePath = jsesc(path);
+  const menu = document.getElementById('ctxMenu');
+  let html = '<div class="ctx-item" onclick="api().open_in_explorer(\'' + safePath + '\');hideCtxMenu()">Open in Explorer</div>';
+  if (groups.length > 0) {
+    html += '<div class="ctx-sep"></div><div class="ctx-item" style="color:var(--text-secondary);cursor:default;font-size:10px">Add to group</div>';
+    groups.forEach((g, i) => {
+      const inGroup = g.skill_paths.includes(path);
+      html += '<div class="ctx-item" onclick="addToGroup(\'' + safePath + '\',' + i + ');hideCtxMenu()">' +
+        (inGroup ? '&#10003; ' : '') + g.icon + ' ' + esc(g.name) + '</div>';
+    });
+  }
+  menu.innerHTML = html;
+  menu.style.left = e.clientX + 'px';
+  menu.style.top = e.clientY + 'px';
+  menu.classList.add('show');
+}
+
+async function addToGroup(path, groupIdx) {
+  await api().add_skill_to_group(groupIdx, path);
+  groups = await api().get_groups();
+  renderGroupTabs();
+}
+
 // ── Drag & Drop ──────────────────────────
 let dragFromIdx = -1;
 
@@ -1136,7 +1184,7 @@ async function init() {
   updateUIText();
   render(state);
 
-  // Global click to deselect
+  // Global click to deselect + hide context menu
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.item') && !e.target.closest('.card')) {
       selectedSkillIdx = -1;
@@ -1144,6 +1192,7 @@ async function init() {
       selectedCardIdx = -1;
       document.querySelectorAll('.item.selected, .card.selected').forEach(el => el.classList.remove('selected'));
     }
+    if (!e.target.closest('.ctx-menu')) hideCtxMenu();
   });
 
   // Escape to close modals
