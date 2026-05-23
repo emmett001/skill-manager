@@ -1023,6 +1023,7 @@ async function addToGroup(path, groupIdx) {
   await api().add_skill_to_group(groupIdx, path);
   groups = await api().get_groups();
   renderGroupTabs();
+  renderGallery();
 }
 
 // ── Drag & Drop ──────────────────────────
