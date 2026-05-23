@@ -332,6 +332,15 @@ body {
   transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
   position: relative;
 }
+.card.dragging {
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+.card.drop-target {
+  border: 2px dashed var(--accent);
+  background: var(--bg-selected);
+}
+
 .card:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0,0,0,0.08);
@@ -712,7 +721,7 @@ function renderGallery() {
     const agents = s.agents || [];
     const safePath = jsesc(s.path);
     const badgeHtml = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
-    return `<div class="card" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')">
+    return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})">
       <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
       <div class="card-desc">${esc(desc)}</div>
@@ -803,6 +812,43 @@ async function deleteGalleryCard(path) {
   gallerySkills = await api().remove_gallery_skill(path);
   renderGallery();
 }
+
+// ── Drag & Drop ──────────────────────────
+let dragFromIdx = -1;
+
+function onDragStart(e, idx) {
+  dragFromIdx = idx;
+  e.target.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', idx);
+}
+
+function onDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  const card = e.currentTarget.closest('.card');
+  if (card && !card.classList.contains('dragging')) {
+    card.classList.add('drop-target');
+  }
+}
+
+function onDragLeave(e) {
+  e.currentTarget.classList.remove('drop-target');
+}
+
+async function onDrop(e, toIdx) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drop-target');
+  document.querySelectorAll('.card.dragging').forEach(c => c.classList.remove('dragging'));
+  document.querySelectorAll('.card.drop-target').forEach(c => c.classList.remove('drop-target'));
+
+  if (dragFromIdx !== toIdx && dragFromIdx >= 0) {
+    gallerySkills = await api().reorder_gallery_skill(dragFromIdx, toIdx);
+    renderGallery();
+  }
+  dragFromIdx = -1;
+}
+
 
 
 // ── Settings ────────────────────────────

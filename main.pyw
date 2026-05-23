@@ -267,6 +267,14 @@ class SkillManager:
                 return True
         return False
 
+    def reorder_gallery_skill(self, from_idx, to_idx):
+        self._ensure_global()
+        skills = self.data["global_skills"]
+        if 0 <= from_idx < len(skills) and 0 <= to_idx < len(skills):
+            item = skills.pop(from_idx)
+            skills.insert(to_idx, item)
+            self.save()
+
 
 # ── API exposed to JavaScript ───────────────────────────
 class Api:
@@ -346,6 +354,10 @@ class Api:
 
     def update_gallery_skill(self, path, field, value):
         self.manager.update_gallery_skill(path, field, value)
+        return self.manager.get_gallery_skills()
+
+    def reorder_gallery_skill(self, from_idx, to_idx):
+        self.manager.reorder_gallery_skill(from_idx, to_idx)
         return self.manager.get_gallery_skills()
 
     def get_deleted_history(self):
