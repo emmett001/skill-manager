@@ -429,6 +429,11 @@ body {
   color: var(--text-secondary);
   text-transform: uppercase;
 }
+.card-badge-group {
+  text-transform: none;
+  background: var(--bg-selected);
+  color: var(--accent);
+}
 
 .card-actions-row {
   display: flex; gap: 4px; margin-top: 10px; opacity: 0;
@@ -791,7 +796,9 @@ function renderGallery() {
     const desc = s.description || '';
     const agents = s.agents || [];
     const safePath = jsesc(s.path);
-    const badgeHtml = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
+    const agentBadges = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
+    const groupBadges = groups.filter(g => g.skill_paths.includes(s.path)).map(g => `<span class="card-badge card-badge-group">${g.icon} ${esc(g.name)}</span>`).join('');
+    const badgeHtml = agentBadges + groupBadges;
     return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" oncontextmenu="event.preventDefault();showCardContextMenu(event,'${safePath}')" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})" ondragend="onDragEnd(event)">
       <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
