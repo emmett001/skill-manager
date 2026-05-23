@@ -724,7 +724,7 @@ function renderGallery() {
     return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})" ondragend="onDragEnd(event)">
       <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
-      <div class="card-desc">${esc(desc)}</div>
+      <div class="card-desc" onclick="event.stopPropagation(); editDesc(event, '${safePath}')" title="Click to edit description">${esc(desc) || '<span style="opacity:0.3">Add description...</span>'}</div>
       <div class="card-badges">${badgeHtml}</div>
       <div class="card-actions-row">
         <button class="btn-link" onclick="event.stopPropagation(); api().open_in_explorer('${safePath}')">Open</button>
@@ -806,6 +806,34 @@ async function setGalleryIcon(icon) {
     renderGallery();
   }
   closeIconPicker();
+}
+
+function editDesc(e, path) {
+  const el = e.currentTarget;
+  const current = el.textContent === 'Add description...' ? '' : el.textContent;
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.value = current;
+  input.style.cssText = 'width:100%;height:28px;padding:0 6px;border:1px solid var(--accent);border-radius:4px;background:var(--bg-input);color:var(--text-primary);font-size:11px;font-family:var(--font-sans);outline:none;';
+  el.innerHTML = '';
+  el.appendChild(input);
+  input.focus();
+  input.select();
+
+  async function save() {
+    const val = input.value.trim();
+    el.textContent = val || 'Add description...';
+    if (!val && !current) { el.innerHTML = '<span style="opacity:0.3">Add description...</span>'; return; }
+    if (val !== current) {
+      gallerySkills = await api().update_gallery_skill(path, 'description', val);
+    }
+  }
+
+  input.addEventListener('blur', save);
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') { input.blur(); }
+    if (ev.key === 'Escape') { input.value = current; input.blur(); }
+  });
 }
 
 async function deleteGalleryCard(path) {
