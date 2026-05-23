@@ -198,6 +198,7 @@ class SkillManager:
         self.data.setdefault("global_skills", [])
         self.data.setdefault("removed_paths", {})
         self.data.setdefault("deleted_history", [])
+        self.data.setdefault("groups", [])
 
     def _sync_gallery(self):
         """Auto-add skills from all agents into global_skills, skipping user-removed ones."""
@@ -279,6 +280,53 @@ class SkillManager:
             item = skills.pop(from_idx)
             skills.insert(to_idx, item)
             self.save()
+
+    # ── Groups ─────────────────────────────────────
+    def get_groups(self):
+        self._ensure_global()
+        return self.data["groups"]
+
+    def add_group(self, name, icon="📁"):
+        self._ensure_global()
+        self.data["groups"].append({"name": name, "icon": icon, "skill_paths": []})
+        self.save()
+
+    def remove_group(self, idx):
+        self._ensure_global()
+        if 0 <= idx < len(self.data["groups"]):
+            del self.data["groups"][idx]
+            self.save()
+
+    def update_group(self, idx, field, value):
+        self._ensure_global()
+        if 0 <= idx < len(self.data["groups"]):
+            self.data["groups"][idx][field] = value
+            self.save()
+
+    def add_skill_to_group(self, group_idx, path):
+        self._ensure_global()
+        if 0 <= group_idx < len(self.data["groups"]):
+            paths = self.data["groups"][group_idx]["skill_paths"]
+            if path not in paths:
+                paths.append(path)
+                self.save()
+
+    def remove_skill_from_group(self, group_idx, path):
+        self._ensure_global()
+        if 0 <= group_idx < len(self.data["groups"]):
+            self.data["groups"][group_idx]["skill_paths"] = [
+                p for p in self.data["groups"][group_idx]["skill_paths"] if p != path
+            ]
+            self.save()
+
+    def reorder_group_skill(self, group_idx, from_idx, to_idx):
+        self._ensure_global()
+        if 0 <= group_idx < len(self.data["groups"]):
+            paths = self.data["groups"][group_idx]["skill_paths"]
+            if 0 <= from_idx < len(paths) and 0 <= to_idx < len(paths):
+                item = paths.pop(from_idx)
+                paths.insert(to_idx, item)
+                self.save()
 
 
 def set_window_icon(title, icon_path):
@@ -382,6 +430,31 @@ class Api:
     def reorder_gallery_skill(self, from_idx, to_idx):
         self.manager.reorder_gallery_skill(from_idx, to_idx)
         return self.manager.get_gallery_skills()
+
+    # ── Groups ──────────────────────────────────────
+    def get_groups(self):
+        return self.manager.get_groups()
+
+    def add_group(self, name, icon):
+        self.manager.add_group(name, icon)
+        return self.manager.get_groups()
+
+    def remove_group(self, idx):
+        self.manager.remove_group(idx)
+        return self.manager.get_groups()
+
+    def update_group(self, idx, field, value):
+        self.manager.update_group(idx, field, value)
+        return self.manager.get_groups()
+
+    def add_skill_to_group(self, group_idx, path):
+        self.manager.add_skill_to_group(group_idx, path)
+
+    def remove_skill_from_group(self, group_idx, path):
+        self.manager.remove_skill_from_group(group_idx, path)
+
+    def reorder_group_skill(self, group_idx, from_idx, to_idx):
+        self.manager.reorder_group_skill(group_idx, from_idx, to_idx)
 
     def get_deleted_history(self):
         self.manager._ensure_global()

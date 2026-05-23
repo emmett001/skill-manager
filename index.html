@@ -308,6 +308,30 @@ body {
 }
 .radio-group input[type="radio"] { accent-color: var(--accent); }
 
+/* ── Group Tabs ────────────────────────── */
+.group-tab {
+  padding: 5px 12px; height: 28px;
+  border: none; border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-secondary);
+  font-size: 12px; font-family: var(--font-sans); font-weight: 400;
+  cursor: pointer; white-space: nowrap;
+  display: flex; align-items: center; gap: 5px;
+  transition: background 120ms ease, color 120ms ease;
+}
+.group-tab:hover { background: var(--bg-hover); color: var(--text-primary); }
+.group-tab.active { background: var(--accent); color: #FFF; font-weight: 500; }
+.group-tab.drag-over { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.group-tab .group-count { font-size: 10px; opacity: 0.6; }
+.group-tab-add {
+  padding: 5px 10px; height: 28px;
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-secondary);
+  font-size: 11px; font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+.group-tab-add:hover { border-color: var(--accent); color: var(--accent); }
+
 /* ── Empty State ──────────────────────── */
 .empty-state {
   display: flex; align-items: center; justify-content: center;
@@ -468,6 +492,7 @@ body {
         </div>
         <button class="btn-primary" id="btnGalleryAdd" onclick="openGalleryAddDialog()">Add to Gallery</button>
       </div>
+      <div id="groupTabs" style="display:flex;align-items:center;gap:5px;padding:0 0 12px;flex-wrap:wrap"></div>
       <div class="card-grid" id="cardGrid"></div>
       <div class="empty-state" id="galleryEmpty" style="display:none; margin-top:40px;">No skills in gallery yet</div>
     </div>
@@ -516,6 +541,8 @@ body {
 // ── State ───────────────────────────────
 let state = { agent: 'claude', skills: [], plugins: [], language: 'en', appearance_mode: 'Light' };
 let gallerySkills = [];
+let groups = [];
+let currentGroupIdx = -1;  // -1 = "全部"
 let selectedSkillIdx = -1, selectedPluginIdx = -1, selectedCardIdx = -1;
 let addDialogType = 'skill';
 let pendingLang = null, pendingTheme = null;
@@ -593,10 +620,13 @@ async function switchAgent(agent) {
     state.agent = 'gallery';
     const gs = await api().get_gallery_state();
     gallerySkills = gs.skills;
+    groups = await api().get_groups();
+    currentGroupIdx = -1;
     applyTheme(gs.appearance_mode);
     state.language = gs.language;
     state.appearance_mode = gs.appearance_mode;
     showGalleryView();
+    renderGroupTabs();
     renderGallery();
   } else {
     state = await api().switch_agent(agent);
@@ -723,15 +753,21 @@ function renderGallery() {
   const empty = document.getElementById('galleryEmpty');
   selectedCardIdx = -1;
 
-  meta.textContent = `${gallerySkills.length} skills`;
-  if (gallerySkills.length === 0) {
+  // Filter to current group
+  let skills = gallerySkills;
+  if (currentGroupIdx >= 0 && currentGroupIdx < groups.length) {
+    const groupPaths = groups[currentGroupIdx].skill_paths;
+    skills = gallerySkills.filter(s => groupPaths.includes(s.path));
+  }
+  meta.textContent = `${skills.length} skills`;
+  if (skills.length === 0) {
     grid.innerHTML = '';
     empty.style.display = 'flex';
     return;
   }
   empty.style.display = 'none';
 
-  grid.innerHTML = gallerySkills.map((s, i) => {
+  grid.innerHTML = skills.map((s, i) => {
     const icon = s.icon || randomIcon();
     if (!s.icon) { s.icon = icon; persistIcon(s.path, icon); }
     const desc = s.description || '';
@@ -853,6 +889,82 @@ function editDesc(e, path) {
   });
 }
 
+function renderGroupTabs() {
+  const container = document.getElementById('groupTabs');
+  let html = `<span class="group-tab ${currentGroupIdx < 0 ? 'active' : ''}" onclick="switchGroup(-1)">全部<span class="group-count">${gallerySkills.length}</span></span>`;
+  groups.forEach((g, i) => {
+    const count = gallerySkills.filter(s => g.skill_paths.includes(s.path)).length;
+    html += `<span class="group-tab ${currentGroupIdx === i ? 'active' : ''}" onclick="switchGroup(${i})" oncontextmenu="event.preventDefault();editGroup(${i})" ondragover="groupDragOver(event)" ondragleave="groupDragLeave(event)" ondrop="groupDrop(event,${i})">${g.icon} ${esc(g.name)}<span class="group-count">${count}</span></span>`;
+  });
+  html += `<button class="group-tab-add" onclick="addGroupDialog()">+ 新建分组</button>`;
+  container.innerHTML = html;
+}
+
+function switchGroup(idx) {
+  currentGroupIdx = idx;
+  renderGroupTabs();
+  renderGallery();
+}
+
+async function addGroupDialog() {
+  const name = prompt(t('gallery.add_title') || 'Group name', '');
+  if (!name || !name.trim()) return;
+  groups = await api().add_group(name.trim(), randomIcon());
+  renderGroupTabs();
+}
+
+async function editGroup(idx) {
+  const g = groups[idx];
+  const action = confirm(`编辑 "${g.name}"？\nOK = 重命名\nCancel = 删除`);
+  if (action) {
+    const name = prompt('新名称', g.name);
+    if (name && name.trim()) {
+      groups = await api().update_group(idx, 'name', name.trim());
+      renderGroupTabs();
+    }
+  } else {
+    if (confirm(`确定删除分组 "${g.name}"？skills 不会被删除。`)) {
+      groups = await api().remove_group(idx);
+      if (currentGroupIdx === idx) currentGroupIdx = -1;
+      else if (currentGroupIdx > idx) currentGroupIdx--;
+      renderGroupTabs();
+      renderGallery();
+    }
+  }
+}
+
+function groupDragOver(e) {
+  e.preventDefault();
+  if (currentGroupIdx >= 0) e.currentTarget.classList.add('drag-over');
+}
+function groupDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+async function groupDrop(e, toGroupIdx) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const fromIdx = dragFromIdx;
+  dragFromIdx = -1;
+  if (fromIdx < 0) return;
+  // Get skill path from current view
+  let skills = gallerySkills;
+  if (currentGroupIdx >= 0 && currentGroupIdx < groups.length) {
+    skills = gallerySkills.filter(s => groups[currentGroupIdx].skill_paths.includes(s.path));
+  }
+  if (fromIdx < skills.length) {
+    const path = skills[fromIdx].path;
+    await api().add_skill_to_group(toGroupIdx, path);
+    groups = await api().get_groups();
+    if (currentGroupIdx >= 0) {
+      // Remove from current group
+      await api().remove_skill_from_group(currentGroupIdx, path);
+      groups = await api().get_groups();
+    }
+    renderGroupTabs();
+    renderGallery();
+  }
+}
+
 async function deleteGalleryCard(path) {
   gallerySkills = await api().remove_gallery_skill(path);
   renderGallery();
@@ -890,7 +1002,12 @@ async function onDrop(e, toIdx) {
 
   if (fromIdx < 0 || fromIdx === toIdx) return;
 
-  gallerySkills = await api().reorder_gallery_skill(fromIdx, toIdx);
+  if (currentGroupIdx >= 0) {
+    await api().reorder_group_skill(currentGroupIdx, fromIdx, toIdx);
+    groups = await api().get_groups();
+  } else {
+    gallerySkills = await api().reorder_gallery_skill(fromIdx, toIdx);
+  }
   renderGallery();
 }
 
