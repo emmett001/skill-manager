@@ -3,3 +3,6 @@ __pycache__/
 config.json
 .superpowers/
 graphify-out/
+build/
+dist/
+*.spec
