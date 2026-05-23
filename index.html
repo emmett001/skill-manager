@@ -815,6 +815,7 @@ async function deleteGalleryCard(path) {
 
 // ── Drag & Drop ──────────────────────────
 let dragFromIdx = -1;
+let dragOverIdx = -1;
 
 function onDragStart(e, idx) {
   dragFromIdx = idx;
@@ -827,34 +828,73 @@ function onDragOver(e) {
   e.preventDefault();
   e.dataTransfer.dropEffect = 'move';
   const card = e.currentTarget.closest('.card');
-  if (card && !card.classList.contains('dragging')) {
-    card.classList.add('drop-target');
+  if (!card) return;
+  const toIdx = parseInt(card.dataset.index);
+  if (toIdx === dragFromIdx) return;
+
+  // Determine insert direction: top half = before, bottom half = after
+  const rect = card.getBoundingClientRect();
+  const midY = rect.top + rect.height / 2;
+  const insertAfter = e.clientY > midY;
+
+  // Rearrange cards in DOM for live preview
+  const grid = document.getElementById('cardGrid');
+  const cards = [...grid.querySelectorAll('.card')];
+  const dragCard = cards.find(c => c.classList.contains('dragging'));
+  const targetCard = card;
+
+  if (!dragCard || dragCard === targetCard) return;
+
+  // Clear all drop indicators
+  cards.forEach(c => {
+    c.style.transform = '';
+    c.style.marginTop = '';
+  });
+
+  if (insertAfter) {
+    grid.insertBefore(dragCard, targetCard.nextSibling);
+  } else {
+    grid.insertBefore(dragCard, targetCard);
   }
 }
 
 function onDragLeave(e) {
-  e.currentTarget.classList.remove('drop-target');
+  // No-op: live preview replaces static drop-target
 }
 
 async function onDrop(e, toIdx) {
   e.preventDefault();
-  e.currentTarget.classList.remove('drop-target');
-  document.querySelectorAll('.card.dragging').forEach(c => c.classList.remove('dragging'));
-  document.querySelectorAll('.card.drop-target').forEach(c => c.classList.remove('drop-target'));
+  document.querySelectorAll('.card.dragging').forEach(c => {
+    c.classList.remove('dragging');
+    c.style.transform = '';
+    c.style.marginTop = '';
+  });
 
   if (dragFromIdx !== toIdx && dragFromIdx >= 0) {
-    gallerySkills = await api().reorder_gallery_skill(dragFromIdx, toIdx);
-    renderGallery();
+    // Get final position from DOM order
+    const cards = [...document.querySelectorAll('#cardGrid .card')];
+    const newIdx = cards.findIndex(c => parseInt(c.dataset.index) === dragFromIdx);
+    if (newIdx >= 0 && newIdx !== dragFromIdx) {
+      gallerySkills = await api().reorder_gallery_skill(dragFromIdx, newIdx);
+      renderGallery();
+    }
   }
   dragFromIdx = -1;
+  dragOverIdx = -1;
 }
 
 function onDragEnd(e) {
-  document.querySelectorAll('.card.dragging, .card.drop-target').forEach(c => {
-    c.classList.remove('dragging', 'drop-target');
+  document.querySelectorAll('.card.dragging').forEach(c => {
+    c.classList.remove('dragging');
+    c.style.transform = '';
+    c.style.marginTop = '';
   });
+  if (dragFromIdx >= 0) {
+    // Revert: re-render to restore original order
+    renderGallery();
+  }
   dragFromIdx = -1;
-  // Prevent frameless window from entering drag state after HTML5 drag
+  dragOverIdx = -1;
   e.preventDefault();
   window.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
 }
