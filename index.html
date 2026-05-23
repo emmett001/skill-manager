@@ -724,7 +724,7 @@ function renderGallery() {
     return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})" ondragend="onDragEnd(event)">
       <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
-      <div class="card-desc" onclick="event.stopPropagation(); editDesc(event, '${safePath}')" title="Click to edit description">${esc(desc) || '<span style="opacity:0.3">Add description...</span>'}</div>
+      <div class="card-desc" onclick="event.stopPropagation(); editDesc(event, '${safePath}')" oncontextmenu="event.preventDefault(); event.stopPropagation(); editDesc(event, '${safePath}')" title="Click or right-click to edit">${esc(desc) || '<span style="opacity:0.3">Add description...</span>'}</div>
       <div class="card-badges">${badgeHtml}</div>
       <div class="card-actions-row">
         <button class="btn-link" onclick="event.stopPropagation(); api().open_in_explorer('${safePath}')">Open</button>
