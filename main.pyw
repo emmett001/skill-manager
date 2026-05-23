@@ -1,11 +1,16 @@
 #!python3.11
+import ctypes
 import json
 import os
 import subprocess
 import sys
+import threading
+import time
 import webview
 
-CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIG_FILE = os.path.join(HERE, "config.json")
+ICON_FILE = os.path.join(HERE, "favicon.ico")
 
 TR = {
     "en": {
@@ -276,6 +281,24 @@ class SkillManager:
             self.save()
 
 
+def set_window_icon(title, icon_path):
+    """在 pywebview 窗口创建后设置任务栏图标（Windows）。"""
+    icon_path = os.path.abspath(icon_path)
+    for _ in range(30):  # 最多等待 3 秒
+        time.sleep(0.1)
+        hwnd = ctypes.windll.user32.FindWindowW(None, title)
+        if hwnd:
+            break
+    else:
+        return
+    # IMAGE_ICON=1, LR_LOADFROMFILE=0x10
+    hicon = ctypes.windll.user32.LoadImageW(0, icon_path, 1, 0, 0, 0x00000010)
+    if hicon:
+        WM_SETICON = 0x0080
+        ctypes.windll.user32.SendMessageW(hwnd, WM_SETICON, 1, hicon)   # ICON_BIG
+        ctypes.windll.user32.SendMessageW(hwnd, WM_SETICON, 0, hicon)   # ICON_SMALL
+
+
 # ── API exposed to JavaScript ───────────────────────────
 class Api:
     def __init__(self):
@@ -411,4 +434,5 @@ if __name__ == "__main__":
         min_size=(900, 560),
         frameless=True,
     )
+    threading.Thread(target=set_window_icon, args=("Skill Manager", ICON_FILE), daemon=True).start()
     webview.start()

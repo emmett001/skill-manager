@@ -916,15 +916,17 @@ async function onDrop(e, toIdx) {
   });
 
   if (dragFromIdx !== toIdx && dragFromIdx >= 0) {
-    // Get final position from DOM order
+    const fromIdx = dragFromIdx;
+    dragFromIdx = -1;  // MUST reset before await, or onDragEnd will revert
     const cards = [...document.querySelectorAll('#cardGrid .card')];
-    const newIdx = cards.findIndex(c => parseInt(c.dataset.index) === dragFromIdx);
-    if (newIdx >= 0 && newIdx !== dragFromIdx) {
-      gallerySkills = await api().reorder_gallery_skill(dragFromIdx, newIdx);
+    const newIdx = cards.findIndex(c => parseInt(c.dataset.index) === fromIdx);
+    if (newIdx >= 0 && newIdx !== fromIdx) {
+      gallerySkills = await api().reorder_gallery_skill(fromIdx, newIdx);
       renderGallery();
     }
+  } else {
+    dragFromIdx = -1;
   }
-  dragFromIdx = -1;
   dragOverIdx = -1;
 }
 
