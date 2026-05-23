@@ -721,7 +721,7 @@ function renderGallery() {
     const agents = s.agents || [];
     const safePath = jsesc(s.path);
     const badgeHtml = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
-    return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})">
+    return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})" ondragend="onDragEnd(event)">
       <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
       <div class="card-desc">${esc(desc)}</div>
@@ -847,6 +847,16 @@ async function onDrop(e, toIdx) {
     renderGallery();
   }
   dragFromIdx = -1;
+}
+
+function onDragEnd(e) {
+  document.querySelectorAll('.card.dragging, .card.drop-target').forEach(c => {
+    c.classList.remove('dragging', 'drop-target');
+  });
+  dragFromIdx = -1;
+  // Prevent frameless window from entering drag state after HTML5 drag
+  e.preventDefault();
+  window.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
 }
 
 
