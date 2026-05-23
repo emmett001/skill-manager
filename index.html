@@ -317,7 +317,7 @@ body {
 /* ── Gallery / Card Grid ────────────────── */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
   padding-bottom: 20px;
 }
@@ -325,7 +325,7 @@ body {
 .card {
   background: var(--bg-card);
   border-radius: 12px;
-  padding: 18px;
+  padding: 20px;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   border: 1px solid transparent;
@@ -352,7 +352,7 @@ body {
 }
 
 .card-icon {
-  width: 44px; height: 44px;
+  width: 48px; height: 48px;
   border-radius: 10px;
   background: var(--bg-hover);
   display: flex; align-items: center; justify-content: center;
