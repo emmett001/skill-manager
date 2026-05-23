@@ -698,7 +698,24 @@ function openSkill(idx) { api().open_in_explorer(state.skills[idx].path); }
 function openPlugin(idx) { api().open_in_explorer(state.plugins[idx].path); }
 
 // ── Gallery Functions ─────────────────────
+let pendingIcons = {};
+let iconTimer = null;
+
 function randomIcon() { return ICON_POOL[Math.floor(Math.random() * ICON_POOL.length)]; }
+
+function persistIcon(path, icon) {
+  pendingIcons[path] = icon;
+  if (!iconTimer) {
+    iconTimer = setTimeout(async () => {
+      const batch = pendingIcons;
+      pendingIcons = {};
+      iconTimer = null;
+      for (const [p, ico] of Object.entries(batch)) {
+        await api().update_gallery_skill(p, 'icon', ico);
+      }
+    }, 500);
+  }
+}
 
 function renderGallery() {
   const grid = document.getElementById('cardGrid');
@@ -716,7 +733,7 @@ function renderGallery() {
 
   grid.innerHTML = gallerySkills.map((s, i) => {
     const icon = s.icon || randomIcon();
-    if (!s.icon) { api().update_gallery_skill(s.path, 'icon', icon); s.icon = icon; }
+    if (!s.icon) { s.icon = icon; persistIcon(s.path, icon); }
     const desc = s.description || '';
     const agents = s.agents || [];
     const safePath = jsesc(s.path);
