@@ -58,49 +58,21 @@ body {
   height: 42px; min-height: 42px;
   background: var(--bg-sidebar);
   padding: 0 12px;
-  gap: 0;
 }
 .topbar-side {
   width: 230px; min-width: 230px;
   display: flex; align-items: center; gap: 14px;
 }
-.topbar-emoji {
-  font-size: 14px; flex-shrink: 0;
-}
-.topbar-menu {
-  font-size: 12px; color: var(--text-secondary);
-  cursor: default; user-select: none;
-}
-.topbar-shortcut {
-  font-size: 10px; color: var(--text-secondary);
-  opacity: 0.5; margin-left: 1px;
-}
-.topbar-main {
-  flex: 1;
-}
+.topbar-emoji { font-size: 14px; flex-shrink: 0; }
+.topbar-menu { font-size: 12px; color: var(--text-secondary); cursor: default; user-select: none; }
+.topbar-shortcut { font-size: 10px; color: var(--text-secondary); opacity: 0.5; margin-left: 1px; }
+.topbar-main { flex: 1; }
 
-.gear-btn {
-  width: 28px; height: 28px;
-  border: none; border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.gear-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-
-.win-ctrls {
-  display: flex; gap: 2px; flex-shrink: 0;
-  -webkit-app-region: no-drag;
-}
+.win-ctrls { display: flex; gap: 2px; flex-shrink: 0; -webkit-app-region: no-drag; }
 .win-ctrls button {
   width: 32px; height: 28px;
   border: none; border-radius: 4px;
-  background: transparent;
-  color: var(--text-secondary);
+  background: transparent; color: var(--text-secondary);
   font-size: 11px; font-family: 'Segoe MDL2 Assets', 'Segoe UI', system-ui, sans-serif;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -110,9 +82,7 @@ body {
 .win-ctrls .win-close:hover { background: #E5484D; color: #FFF; }
 
 /* ── Body ─────────────────────────────── */
-#body {
-  flex: 1; display: flex; overflow: hidden;
-}
+#body { flex: 1; display: flex; overflow: hidden; }
 
 #sidebar {
   width: 230px; min-width: 230px;
@@ -123,116 +93,96 @@ body {
 }
 
 #content {
-  flex: 1;
-  display: flex; flex-direction: column;
-  padding: 12px 16px 16px;
-  overflow: hidden;
+  flex: 1; display: flex; flex-direction: column;
+  padding: 12px 16px 16px; overflow: hidden;
 }
 
 /* ── Sidebar ──────────────────────────── */
 .nav-btn {
   width: 100%; height: 32px;
   border: none; border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text-primary);
+  background: transparent; color: var(--text-primary);
   font-size: 12.5px; font-family: var(--font-sans);
   text-align: left; padding: 0 10px;
-  cursor: pointer;
-  margin-bottom: 1px;
+  cursor: pointer; margin-bottom: 1px;
   transition: background 120ms ease;
+  display: flex; align-items: center; gap: 8px;
 }
 .nav-btn:hover { background: var(--bg-hover); }
 .nav-btn.active { background: var(--bg-selected); color: var(--accent); font-weight: 500; }
+.nav-btn .nav-icon { font-size: 14px; flex-shrink: 0; }
+.nav-btn .nav-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.nav-gallery { margin-top: 0; }
+.sidebar-sep { height: 1px; background: var(--border); margin: 8px 4px; }
 
-.sidebar-sep {
-  height: 1px; background: var(--border);
-  margin: 8px 4px;
+.sidebar-settings {
+  width: 100%; height: 32px;
+  border: none; border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-secondary);
+  font-size: 12.5px; font-family: var(--font-sans);
+  text-align: left; padding: 0 10px;
+  cursor: pointer; margin-top: auto;
+  display: flex; align-items: center; gap: 6px;
+  transition: background 120ms ease, color 120ms ease;
 }
+.sidebar-settings:hover { background: var(--bg-hover); color: var(--text-primary); }
+.sidebar-settings.active { background: var(--bg-selected); color: var(--accent); font-weight: 500; }
 
 /* ── Page Header ──────────────────────── */
 #header {
   display: flex; align-items: baseline; gap: 12px;
   padding: 0 0 10px;
 }
-#header .agent-name {
-  font-size: 16px; font-weight: 700; color: var(--text-primary);
-}
-#header .agent-meta {
-  font-size: 11px; color: var(--text-secondary);
-}
+#header .agent-name { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+#header .agent-meta { font-size: 11px; color: var(--text-secondary); }
 
 /* ── Panels ───────────────────────────── */
 #panels { flex: 1; display: flex; gap: 12px; min-height: 0; }
-
 .panel {
   flex: 1; display: flex; flex-direction: column;
-  background: var(--bg-card);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  min-height: 0;
+  background: var(--bg-card); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); min-height: 0;
 }
-
 .panel-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 14px 8px;
-  font-size: 13px; font-weight: 600;
-  color: var(--text-primary);
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
   flex-shrink: 0;
 }
-
-.panel-list {
-  flex: 1; overflow-y: auto; overflow-x: hidden;
-  padding: 0 8px 4px;
-}
-
-.panel-actions {
-  display: flex; gap: 6px;
-  padding: 8px 14px 12px;
-  flex-shrink: 0;
-}
+.panel-list { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 8px 4px; }
+.panel-actions { display: flex; gap: 6px; padding: 8px 14px 12px; flex-shrink: 0; }
 
 /* ── Scrollbar ────────────────────────── */
-.panel-list::-webkit-scrollbar { width: 4px; }
-.panel-list::-webkit-scrollbar-track { background: transparent; }
-.panel-list::-webkit-scrollbar-thumb {
-  background: transparent; border-radius: 2px;
-}
-.panel-list:hover::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); }
-.panel-list::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.5); }
+.panel-list::-webkit-scrollbar,
+.settings-body::-webkit-scrollbar,
+#galleryView::-webkit-scrollbar { width: 4px; }
+.panel-list::-webkit-scrollbar-track,
+.settings-body::-webkit-scrollbar-track,
+#galleryView::-webkit-scrollbar-track { background: transparent; }
+.panel-list::-webkit-scrollbar-thumb,
+.settings-body::-webkit-scrollbar-thumb,
+#galleryView::-webkit-scrollbar-thumb { background: transparent; border-radius: 2px; }
+.panel-list:hover::-webkit-scrollbar-thumb,
+.settings-body:hover::-webkit-scrollbar-thumb,
+#galleryView:hover::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); }
+.panel-list::-webkit-scrollbar-thumb:hover,
+.settings-body::-webkit-scrollbar-thumb:hover,
+#galleryView::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.5); }
 
 /* ── Items ────────────────────────────── */
 .item {
-  padding: 7px 8px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background 120ms ease;
-  border-left: 3px solid transparent;
-  margin-bottom: 0;
+  padding: 7px 8px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background 120ms ease;
+  border-left: 3px solid transparent; margin-bottom: 0;
 }
 .item:hover { background: var(--bg-hover); }
-.item.selected {
-  background: var(--bg-selected);
-  border-left-color: var(--accent);
-}
-
-.item-name {
-  font-size: 12px; font-weight: 500;
-  color: var(--text-primary);
-  display: flex; align-items: center; gap: 8px;
-}
-.item-path {
-  font-size: 10px; color: var(--text-secondary);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  margin-top: 1px;
-}
+.item.selected { background: var(--bg-selected); border-left-color: var(--accent); }
+.item-name { font-size: 12px; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+.item-path { font-size: 10px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 .item-badge {
   font-size: 9px; font-weight: 500;
   padding: 0 6px; height: 18px; line-height: 18px;
-  border-radius: 4px;
-  background: var(--bg-selected);
-  color: var(--accent);
+  border-radius: 4px; background: var(--bg-selected); color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -242,42 +192,45 @@ body {
   border: none; border-radius: var(--radius-sm);
   background: var(--accent); color: var(--accent-text);
   font-size: 12px; font-family: var(--font-sans); font-weight: 500;
-  cursor: pointer;
-  transition: opacity 120ms ease;
+  cursor: pointer; transition: opacity 120ms ease;
 }
 .btn-primary:hover { opacity: 0.88; }
-
 .btn-secondary {
   height: 30px; padding: 0 12px;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: transparent; color: var(--text-primary);
   font-size: 12px; font-family: var(--font-sans);
-  cursor: pointer;
-  transition: background 120ms ease;
+  cursor: pointer; transition: background 120ms ease;
 }
 .btn-secondary:hover { background: var(--bg-hover); }
 .btn-secondary.danger { color: var(--danger); border-color: var(--danger); }
-
 .btn-link {
   height: 28px; padding: 0 10px;
   border: none; background: transparent;
   color: var(--text-secondary);
   font-size: 12px; font-family: var(--font-sans);
-  cursor: pointer;
-  transition: color 120ms ease;
+  cursor: pointer; transition: color 120ms ease;
 }
 .btn-link:hover { color: var(--text-primary); }
+.btn-icon {
+  width: 28px; height: 28px;
+  border: none; border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-secondary);
+  font-size: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 120ms ease, color 120ms ease;
+}
+.btn-icon:hover { background: var(--bg-hover); color: var(--text-primary); }
+.btn-icon.danger:hover { background: var(--danger); color: #FFF; }
 
 /* ── Modal ────────────────────────────── */
 .modal-overlay {
-  display: none;
-  position: fixed; inset: 0; z-index: 100;
+  display: none; position: fixed; inset: 0; z-index: 100;
   background: rgba(0,0,0,0.3);
   align-items: center; justify-content: center;
   backdrop-filter: blur(4px);
 }
 .modal-overlay.show { display: flex; }
-
 .modal {
   background: var(--bg-card); border-radius: var(--radius-md);
   padding: 20px 24px; width: 440px; max-width: 90vw;
@@ -289,16 +242,25 @@ body {
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--bg-input); color: var(--text-primary);
   font-size: 12.5px; font-family: var(--font-sans);
-  outline: none;
-  transition: border-color 150ms ease;
+  outline: none; transition: border-color 150ms ease;
 }
 .modal input[type="text"]:focus { border-color: var(--accent); }
 .modal input[type="text"].error { border-color: var(--danger); }
 .modal .error-msg { font-size: 11px; color: var(--danger); margin-top: 4px; display: none; }
-
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-/* ── Settings ──────────────────────────── */
+/* ── Settings Page ────────────────────── */
+#settingsView {
+  display: none; flex: 1; flex-direction: column;
+  padding: 0 40px 16px 8px; overflow-y: auto;
+  max-width: 700px;
+}
+.settings-section { margin-bottom: 28px; }
+.settings-section-title {
+  font-size: 11px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
 .setting-block { margin-bottom: 14px; }
 .setting-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
 .radio-group { display: flex; gap: 16px; }
@@ -307,6 +269,35 @@ body {
   display: flex; align-items: center; gap: 6px; cursor: pointer;
 }
 .radio-group input[type="radio"] { accent-color: var(--accent); }
+
+/* ── Agent List ────────────────────────── */
+.agent-list { display: flex; flex-direction: column; gap: 6px; }
+.agent-row {
+  display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 12px;
+  background: var(--bg-card); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.agent-row-icon { font-size: 18px; flex-shrink: 0; }
+.agent-row-name {
+  flex: 1; font-size: 13px; font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.agent-row-id {
+  font-size: 10px; color: var(--text-secondary);
+  background: var(--bg-hover); padding: 1px 6px; border-radius: 3px;
+}
+.agent-row button:last-child { margin-left: 2px; }
+
+.add-agent-btn {
+  height: 32px; padding: 0 14px; margin-top: 4px;
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-secondary);
+  font-size: 12px; font-family: var(--font-sans);
+  cursor: pointer; transition: border-color 120ms ease, color 120ms ease;
+}
+.add-agent-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ── Group Tabs ────────────────────────── */
 .group-tab {
@@ -327,8 +318,7 @@ body {
   border: 1px dashed var(--border); border-radius: var(--radius-sm);
   background: transparent; color: var(--text-secondary);
   font-size: 11px; font-family: var(--font-sans);
-  cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease;
+  cursor: pointer; transition: border-color 120ms ease, color 120ms ease;
 }
 .group-tab-add:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -356,95 +346,46 @@ body {
 }
 
 /* ── Gallery / Card Grid ────────────────── */
-.card-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  padding-bottom: 20px;
-}
-
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 20px; }
 .card {
-  background: var(--bg-card);
-  border-radius: 12px;
-  padding: 20px;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  background: var(--bg-card); border-radius: 12px; padding: 20px;
+  cursor: pointer; box-shadow: var(--shadow-sm);
   border: 1px solid transparent;
   transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
   position: relative;
 }
-.card.dragging {
-  opacity: 0.35;
-}
-.card.drag-hover {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-  border-radius: 12px;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-  border-color: var(--border);
-}
-.card.selected {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-}
-
+.card.dragging { opacity: 0.35; }
+.card.drag-hover { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-color: var(--border); }
+.card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .card-icon {
-  width: 48px; height: 48px;
-  border-radius: 10px;
+  width: 48px; height: 48px; border-radius: 10px;
   background: var(--bg-hover);
   display: flex; align-items: center; justify-content: center;
-  font-size: 22px;
-  transition: background 120ms ease;
+  font-size: 22px; transition: background 120ms ease;
 }
-
 .card-name {
-  font-size: 13px; font-weight: 600;
-  color: var(--text-primary);
-  margin-top: 12px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; font-weight: 600; color: var(--text-primary);
+  margin-top: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-
 .card-desc {
-  font-size: 11px; color: var(--text-secondary);
-  margin-top: 4px;
+  font-size: 11px; color: var(--text-secondary); margin-top: 4px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.5;
-  min-height: 33px;
+  overflow: hidden; line-height: 1.5; min-height: 33px;
 }
-
-.card-badges {
-  display: flex; gap: 4px; margin-top: 10px;
-}
-
+.card-badges { display: flex; gap: 4px; margin-top: 10px; }
 .card-badge {
   font-size: 9px; font-weight: 500;
   padding: 0 6px; height: 18px; line-height: 18px;
-  border-radius: 4px;
-  background: var(--bg-hover);
-  color: var(--text-secondary);
+  border-radius: 4px; background: var(--bg-hover); color: var(--text-secondary);
   text-transform: uppercase;
 }
-.card-badge-group {
-  text-transform: none;
-  background: var(--bg-selected);
-  color: var(--accent);
-}
-
-.card-actions-row {
-  display: flex; gap: 4px; margin-top: 10px; opacity: 0;
-  transition: opacity 120ms ease;
-}
+.card-badge-group { text-transform: none; background: var(--bg-selected); color: var(--accent); }
+.card-actions-row { display: flex; gap: 4px; margin-top: 10px; opacity: 0; transition: opacity 120ms ease; }
 .card:hover .card-actions-row { opacity: 1; }
 
 /* ── Icon Picker ───────────────────────── */
-.icon-picker {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
-}
+.icon-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .icon-pick {
   width: 36px; height: 36px; border-radius: 8px;
   border: 1px solid var(--border); background: transparent;
@@ -461,13 +402,12 @@ body {
   <!-- Unified top bar (frameless drag region) -->
   <div id="topbar">
     <div class="topbar-side" style="-webkit-app-region:drag">
-      <span class="topbar-emoji">🧠</span>
+      <img src="icon-light.png" class="topbar-emoji" style="width:16px;height:16px;object-fit:contain">
       <span class="topbar-menu">文件<span class="topbar-shortcut">(F)</span></span>
       <span class="topbar-menu">编辑<span class="topbar-shortcut">(E)</span></span>
       <span class="topbar-menu">查看<span class="topbar-shortcut">(V)</span></span>
     </div>
     <div class="topbar-main" style="-webkit-app-region:drag"></div>
-    <button class="gear-btn" id="gearBtn" onclick="openSettings()" title="Settings">&#9881;</button>
     <div class="win-ctrls">
       <button onclick="api().minimize_window()" title="Minimize">&#xE921;</button>
       <button onclick="api().maximize_window()" title="Maximize">&#xE922;</button>
@@ -477,10 +417,10 @@ body {
   <!-- Body -->
   <div id="body">
     <nav id="sidebar">
-      <button class="nav-btn active" data-agent="claude" onclick="switchAgent('claude')">Claude Code</button>
-      <button class="nav-btn" data-agent="hermes" onclick="switchAgent('hermes')">Hermes</button>
+      <button class="nav-btn active" data-page="gallery" id="navGallery" onclick="switchGallery()"><span class="nav-icon">📋</span><span class="nav-name">Overview</span></button>
       <div class="sidebar-sep"></div>
-      <button class="nav-btn nav-gallery" data-agent="gallery" onclick="switchAgent('gallery')" id="navGallery">Gallery</button>
+      <div id="agentNav"></div>
+      <button class="sidebar-settings" id="settingsBtn" data-page="settings" onclick="openSettings()">&#9881; <span id="settingsLabel">Settings</span></button>
     </nav>
     <main id="content">
       <div id="header">
@@ -518,6 +458,32 @@ body {
       <div class="card-grid" id="cardGrid"></div>
       <div class="empty-state" id="galleryEmpty" style="display:none; margin-top:40px;">No skills in gallery yet</div>
     </div>
+    <div id="settingsView">
+      <div style="font-size:16px;font-weight:700;padding:0 0 16px" id="settingsTitle">Settings</div>
+      <div class="settings-section">
+        <div class="settings-section-title" id="settingsLangLabel">Language</div>
+        <div class="radio-group">
+          <label><input type="radio" name="lang" value="en" onchange="previewLanguage('en')"> English</label>
+          <label><input type="radio" name="lang" value="zh" onchange="previewLanguage('zh')"> 中文</label>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title" id="settingsAppearanceLabel">Appearance</div>
+        <div class="radio-group">
+          <label><input type="radio" name="theme" value="Light" onchange="previewTheme('Light')" id="themeLight"> <span id="themeLightLabel">Light</span></label>
+          <label><input type="radio" name="theme" value="Dark" onchange="previewTheme('Dark')" id="themeDark"> <span id="themeDarkLabel">Dark</span></label>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title" id="settingsAgentsLabel">Agent Management</div>
+        <div class="agent-list" id="agentList"></div>
+        <button class="add-agent-btn" id="btnAddAgent" onclick="addAgentDialog()">+ Add Agent</button>
+      </div>
+      <div style="display:flex;gap:8px;padding-top:8px">
+        <button class="btn-primary" onclick="saveSettings()" id="settingsSaveBtn">Save</button>
+        <button class="btn-link" onclick="closeSettings()" id="settingsCancelBtn">Cancel</button>
+      </div>
+    </div>
   </main>
   <div class="ctx-menu" id="ctxMenu" onmouseleave="hideCtxMenu()"></div>
 </div>
@@ -535,42 +501,18 @@ body {
   </div>
 </div>
 
-<!-- Settings Modal -->
-<div class="modal-overlay" id="settingsModal">
-  <div class="modal">
-    <h3 id="settingsTitle">Settings</h3>
-    <div class="setting-block">
-      <div class="setting-label" id="settingsLangLabel">Language</div>
-      <div class="radio-group">
-        <label><input type="radio" name="lang" value="en" onchange="previewLanguage('en')"> English</label>
-        <label><input type="radio" name="lang" value="zh" onchange="previewLanguage('zh')"> 中文</label>
-      </div>
-    </div>
-    <div class="setting-block">
-      <div class="setting-label" id="settingsAppearanceLabel">Appearance</div>
-      <div class="radio-group">
-        <label><input type="radio" name="theme" value="Light" onchange="previewTheme('Light')" id="themeLight"> <span id="themeLightLabel">Light</span></label>
-        <label><input type="radio" name="theme" value="Dark" onchange="previewTheme('Dark')" id="themeDark"> <span id="themeDarkLabel">Dark</span></label>
-      </div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-link" onclick="closeSettings()" id="settingsCancelBtn">Cancel</button>
-      <button class="btn-primary" onclick="saveSettings()" id="settingsSaveBtn">Save</button>
-    </div>
-  </div>
-</div>
-
 <script>
 // ── State ───────────────────────────────
-let state = { agent: 'claude', skills: [], plugins: [], language: 'en', appearance_mode: 'Light' };
+let state = { agent: 'claude', skills: [], plugins: [], language: 'en', appearance_mode: 'Light', agents: [] };
 let gallerySkills = [];
 let groups = [];
-let currentGroupIdx = -1;  // -1 = "全部"
+let currentGroupIdx = -1;
+let currentPage = 'gallery';
 let selectedSkillIdx = -1, selectedPluginIdx = -1, selectedCardIdx = -1;
 let addDialogType = 'skill';
 let pendingLang = null, pendingTheme = null;
-let editingIconPath = null;
-const ICON_POOL = ['🧠','🔧','📦','⚡','🎯','🔮','🛠️','💡','🚀','✨','🔌','📋','🔍','📡','🔄','⭐'];
+let onIconPicked = null;
+const ICON_POOL = ['🧠','🔧','📦','⚡','🎯','🔮','🛠️','💡','🚀','✨','🔌','📋','🔍','📡','🔄','⭐','🎨','🐍','🖥️','💻'];
 
 function api() {
   if (window._api) return window._api;
@@ -578,36 +520,122 @@ function api() {
   return window._api;
 }
 
-// ── Render ──────────────────────────────
+// ── Helpers ─────────────────────────────
+function esc(s) { const div = document.createElement('div'); div.appendChild(document.createTextNode(s)); return div.innerHTML; }
+function jsesc(s) { return s.replace(/\\/g, '\\\\'); }
+function randomIcon() { return ICON_POOL[Math.floor(Math.random() * ICON_POOL.length)]; }
+
+function isImageIcon(v) { return /\.(png|jpg|jpeg|gif|svg)$/i.test(v || ''); }
+
+function renderIcon(value, size) {
+  if (!value) return '';
+  if (isImageIcon(value)) {
+    const s = size || 18;
+    return `<img src="${value}" style="width:${s}px;height:${s}px;object-fit:cover;border-radius:inherit;display:block;flex-shrink:0">`;
+  }
+  return esc(value);
+}
+
+function t(key) {
+  const lang = state.language || 'en';
+  return (window._tr && window._tr[lang] && window._tr[lang][key]) || key;
+}
+
+// ── Sidebar ─────────────────────────────
+function renderSidebar() {
+  const agents = state.agents || [];
+  const container = document.getElementById('agentNav');
+  container.innerHTML = agents.map(a => {
+    const id_esc = esc(a.id);
+    const name_esc = esc(a.name);
+    const icon = esc(a.icon || '🧠');
+    return `<button class="nav-btn" data-page="agent" data-agent="${id_esc}" onclick="switchAgent('${jsesc(a.id)}')"><span class="nav-icon">${renderIcon(a.icon, 16)}</span><span class="nav-name">${name_esc}</span></button>`;
+  }).join('');
+}
+
+function updateNavActive() {
+  document.querySelectorAll('#sidebar .nav-btn, #sidebar .sidebar-settings').forEach(b => {
+    if (b.dataset.page === 'settings') {
+      b.classList.toggle('active', currentPage === 'settings');
+    } else if (b.dataset.page === 'gallery') {
+      b.classList.toggle('active', currentPage === 'gallery');
+    } else if (b.dataset.page === 'agent') {
+      b.classList.toggle('active', currentPage === 'agent' && b.dataset.agent === state.agent);
+    }
+  });
+}
+
+// ── Page Switching ──────────────────────
+function showPage(page) {
+  currentPage = page;
+  const panels = document.getElementById('panels');
+  const header = document.getElementById('header');
+  const gallery = document.getElementById('galleryView');
+  const settings = document.getElementById('settingsView');
+
+  panels.style.display = 'none';
+  header.style.display = 'none';
+  gallery.style.display = 'none';
+  settings.style.display = 'none';
+
+  if (page === 'agent') {
+    panels.style.display = 'flex';
+    header.style.display = 'flex';
+  } else if (page === 'gallery') {
+    gallery.style.display = 'flex';
+  } else if (page === 'settings') {
+    settings.style.display = 'flex';
+  }
+  updateNavActive();
+}
+
+// ── Agent Page ──────────────────────────
+async function switchGallery() {
+  const gs = await api().get_gallery_state();
+  gallerySkills = gs.skills;
+  groups = await api().get_groups();
+  currentGroupIdx = -1;
+  applyTheme(gs.appearance_mode);
+  state.language = gs.language;
+  state.appearance_mode = gs.appearance_mode;
+  showPage('gallery');
+  renderGroupTabs();
+  renderGallery();
+}
+
+async function switchAgent(agentId) {
+  state = await api().switch_agent(agentId);
+  applyTheme(state.appearance_mode);
+  showPage('agent');
+  render(state);
+}
+
 function render(s) {
   state = s;
   selectedSkillIdx = -1;
   selectedPluginIdx = -1;
 
-  // Header
-  document.getElementById('headerName').textContent = state.agent === 'claude' ? 'Claude Code' : 'Hermes';
+  document.getElementById('headerName').textContent = s.agent_name || s.agent;
   document.getElementById('headerMeta').textContent =
-    `${state.skills.length} skills · ${state.plugins.length} plugins`;
+    `${s.skills.length} skills · ${s.plugins.length} plugins`;
 
-  // Skills
   const sl = document.getElementById('skillList');
-  if (state.skills.length === 0) {
+  if (s.skills.length === 0) {
     sl.innerHTML = `<div class="empty-state">${t('empty.skills')}</div>`;
   } else {
-    sl.innerHTML = state.skills.map((s, i) => `
+    sl.innerHTML = s.skills.map((sk, i) => `
       <div class="item skill-item" data-index="${i}" onclick="selectSkill(event, ${i})" ondblclick="openSkill(${i})">
-        <div class="item-name">${esc(s.name)}<span class="item-badge">${s.source === 'plugin' ? t('src.plugin') : t('src.manual')}</span></div>
-        <div class="item-path" title="${esc(s.path)}">${esc(s.path)}</div>
+        <div class="item-name">${esc(sk.name)}<span class="item-badge">${sk.source === 'plugin' ? t('src.plugin') : t('src.manual')}</span></div>
+        <div class="item-path" title="${esc(sk.path)}">${esc(sk.path)}</div>
       </div>
     `).join('');
   }
 
-  // Plugins
   const pl = document.getElementById('pluginList');
-  if (state.plugins.length === 0) {
+  if (s.plugins.length === 0) {
     pl.innerHTML = `<div class="empty-state">${t('empty.plugins')}</div>`;
   } else {
-    pl.innerHTML = state.plugins.map((p, i) => `
+    pl.innerHTML = s.plugins.map((p, i) => `
       <div class="item plugin-item" data-index="${i}" onclick="selectPlugin(event, ${i})" ondblclick="openPlugin(${i})">
         <div class="item-name">${esc(p.name)}</div>
         <div class="item-path" title="${esc(p.path)}">${esc(p.path)}</div>
@@ -615,100 +643,76 @@ function render(s) {
     `).join('');
   }
 
-  // Sidebar active
-  document.querySelectorAll('.nav-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.agent === state.agent);
-  });
+  renderSidebar();
+  updateNavActive();
 }
 
 function selectSkill(e, idx) {
   e.stopPropagation();
-  selectedSkillIdx = idx;
-  document.querySelectorAll('.skill-item').forEach(el => el.classList.remove('selected'));
+  selectedSkillIdx = idx; selectedPluginIdx = -1;
+  document.querySelectorAll('.skill-item, .plugin-item').forEach(el => el.classList.remove('selected'));
   const el = document.querySelector(`.skill-item[data-index="${idx}"]`);
   if (el) el.classList.add('selected');
 }
-
 function selectPlugin(e, idx) {
   e.stopPropagation();
-  selectedPluginIdx = idx;
-  document.querySelectorAll('.plugin-item').forEach(el => el.classList.remove('selected'));
+  selectedPluginIdx = idx; selectedSkillIdx = -1;
+  document.querySelectorAll('.skill-item, .plugin-item').forEach(el => el.classList.remove('selected'));
   const el = document.querySelector(`.plugin-item[data-index="${idx}"]`);
   if (el) el.classList.add('selected');
 }
 
-// ── Actions ─────────────────────────────
-async function switchAgent(agent) {
-  if (agent === 'gallery') {
-    state.agent = 'gallery';
-    const gs = await api().get_gallery_state();
-    gallerySkills = gs.skills;
-    groups = await api().get_groups();
-    currentGroupIdx = -1;
-    applyTheme(gs.appearance_mode);
-    state.language = gs.language;
-    state.appearance_mode = gs.appearance_mode;
-    showGalleryView();
-    renderGroupTabs();
-    renderGallery();
-  } else {
-    state = await api().switch_agent(agent);
-    applyTheme(state.appearance_mode);
-    hideGalleryView();
-    render(state);
-  }
-  document.querySelectorAll('.nav-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.agent === agent);
-  });
+// ── Agent Actions ───────────────────────
+async function addSkill() {} // stub — called by openAddDialog
+async function deleteSelectedSkill() {
+  if (selectedSkillIdx < 0) return;
+  const skill = state.skills[selectedSkillIdx];
+  if (skill.source === 'plugin') { alert(t('info.plugin_skill')); return; }
+  const result = await api().delete_skill(selectedSkillIdx);
+  if (!result.error) render(result);
 }
-
-function showGalleryView() {
-  document.getElementById('panels').style.display = 'none';
-  document.getElementById('header').style.display = 'none';
-  document.getElementById('galleryView').style.display = 'flex';
+async function deleteSelectedPlugin() {
+  if (selectedPluginIdx < 0) return;
+  if (!confirm(t('confirm.del_plugin'))) return;
+  const result = await api().delete_plugin(selectedPluginIdx);
+  if (!result.error) render(result);
 }
-
-function hideGalleryView() {
-  document.getElementById('panels').style.display = 'flex';
-  document.getElementById('header').style.display = 'flex';
-  document.getElementById('galleryView').style.display = 'none';
+async function refreshPlugins() {
+  const result = await api().refresh_plugins();
+  if (!result.error) render(result);
 }
+function openSkill(idx) { api().open_in_explorer(state.skills[idx].path); }
+function openPlugin(idx) { api().open_in_explorer(state.plugins[idx].path); }
 
+// ── Add Dialog ──────────────────────────
 async function openAddDialog(type) {
   addDialogType = type;
-  const title = document.getElementById('addModalTitle');
+  document.getElementById('addModalTitle').textContent = type === 'skill' ? t('dlg.add_skill') : t('dlg.add_plugin');
   const input = document.getElementById('addModalInput');
-  const error = document.getElementById('addModalError');
-  title.textContent = type === 'skill' ? t('dlg.add_skill') : t('dlg.add_plugin');
   input.placeholder = type === 'skill' ? t('dlg.add_skill_prompt') : t('dlg.add_plugin_prompt');
   input.value = '';
   input.classList.remove('error');
-  error.style.display = 'none';
+  document.getElementById('addModalError').style.display = 'none';
+  // hide desc row if present
+  const descRow = document.getElementById('galleryDescRow');
+  if (descRow) descRow.style.display = 'none';
   document.getElementById('addModal').classList.add('show');
   setTimeout(() => input.focus(), 100);
 }
-
-function closeAddModal() {
-  document.getElementById('addModal').classList.remove('show');
-}
+function closeAddModal() { document.getElementById('addModal').classList.remove('show'); }
 
 async function confirmAdd() {
   const input = document.getElementById('addModalInput');
   const error = document.getElementById('addModalError');
   const path = input.value.trim().replace(/^"|"$/g, '');
   if (!path) return;
-
   let result;
-  if (addDialogType === 'skill') {
-    result = await api().add_skill(path);
-  } else if (addDialogType === 'plugin') {
-    result = await api().add_plugin(path);
-  } else if (addDialogType === 'gallery') {
+  if (addDialogType === 'skill') result = await api().add_skill(path);
+  else if (addDialogType === 'plugin') result = await api().add_plugin(path);
+  else if (addDialogType === 'gallery') {
     const desc = document.getElementById('galleryDescInput')?.value || '';
     result = await api().add_gallery_skill(path, desc);
-  } else {
-    result = await api().add_plugin(path);
-  }
+  } else result = await api().add_plugin(path);
 
   if (result.error) {
     input.classList.add('error');
@@ -724,37 +728,9 @@ async function confirmAdd() {
   }
 }
 
-async function deleteSelectedSkill() {
-  if (selectedSkillIdx < 0) return;
-  const skill = state.skills[selectedSkillIdx];
-  if (skill.source === 'plugin') {
-    alert(t('info.plugin_skill'));
-    return;
-  }
-  const result = await api().delete_skill(selectedSkillIdx);
-  if (!result.error) render(result);
-}
-
-async function deleteSelectedPlugin() {
-  if (selectedPluginIdx < 0) return;
-  if (!confirm(t('confirm.del_plugin'))) return;
-  const result = await api().delete_plugin(selectedPluginIdx);
-  if (!result.error) render(result);
-}
-
-async function refreshPlugins() {
-  const result = await api().refresh_plugins();
-  if (!result.error) render(result);
-}
-
-function openSkill(idx) { api().open_in_explorer(state.skills[idx].path); }
-function openPlugin(idx) { api().open_in_explorer(state.plugins[idx].path); }
-
-// ── Gallery Functions ─────────────────────
+// ── Gallery ─────────────────────────────
 let pendingIcons = {};
 let iconTimer = null;
-
-function randomIcon() { return ICON_POOL[Math.floor(Math.random() * ICON_POOL.length)]; }
 
 function persistIcon(path, icon) {
   pendingIcons[path] = icon;
@@ -775,19 +751,12 @@ function renderGallery() {
   const meta = document.getElementById('galleryMeta');
   const empty = document.getElementById('galleryEmpty');
   selectedCardIdx = -1;
-
-  // Filter to current group
   let skills = gallerySkills;
   if (currentGroupIdx >= 0 && currentGroupIdx < groups.length) {
-    const groupPaths = groups[currentGroupIdx].skill_paths;
-    skills = gallerySkills.filter(s => groupPaths.includes(s.path));
+    skills = gallerySkills.filter(s => groups[currentGroupIdx].skill_paths.includes(s.path));
   }
   meta.textContent = `${skills.length} skills`;
-  if (skills.length === 0) {
-    grid.innerHTML = '';
-    empty.style.display = 'flex';
-    return;
-  }
+  if (skills.length === 0) { grid.innerHTML = ''; empty.style.display = 'flex'; return; }
   empty.style.display = 'none';
 
   grid.innerHTML = skills.map((s, i) => {
@@ -796,14 +765,18 @@ function renderGallery() {
     const desc = s.description || '';
     const agents = s.agents || [];
     const safePath = jsesc(s.path);
-    const agentBadges = agents.length ? agents.map(a => `<span class="card-badge">${a === 'claude' ? 'CC' : a === 'hermes' ? 'HM' : a}</span>`).join('') : '';
+    const agentList = state.agents || [];
+    const agentBadges = agents.length ? agents.map(a => {
+      const info = agentList.find(ag => ag.id === a);
+      const label = info ? info.name : a;
+      return `<span class="card-badge">${esc(label)}</span>`;
+    }).join('') : '';
     const groupBadges = groups.filter(g => g.skill_paths.includes(s.path)).map(g => `<span class="card-badge card-badge-group">${g.icon} ${esc(g.name)}</span>`).join('');
-    const badgeHtml = agentBadges + groupBadges;
     return `<div class="card" draggable="true" data-index="${i}" onclick="selectCard(event,${i})" oncontextmenu="event.preventDefault();showCardContextMenu(event,'${safePath}')" ondblclick="api().open_in_explorer('${safePath}')" ondragstart="onDragStart(event,${i})" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,${i})" ondragend="onDragEnd(event)">
-      <div class="card-icon" onclick="event.stopPropagation(); pickIconPrompt('${safePath}', this)">${icon}</div>
+      <div class="card-icon" onclick="event.stopPropagation(); pickGalleryIcon('${safePath}')">${isImageIcon(icon) ? `<img src="${icon}" style="width:48px;height:48px;object-fit:cover;border-radius:inherit;display:block">` : icon}</div>
       <div class="card-name" title="${esc(s.path)}">${esc(s.name)}</div>
       <div class="card-desc" onclick="event.stopPropagation(); editDesc(event, '${safePath}')" oncontextmenu="event.preventDefault(); event.stopPropagation(); editDesc(event, '${safePath}')" title="Click or right-click to edit">${esc(desc) || '<span style="opacity:0.3">Add description...</span>'}</div>
-      <div class="card-badges">${badgeHtml}</div>
+      <div class="card-badges">${agentBadges + groupBadges}</div>
       <div class="card-actions-row">
         <button class="btn-link" onclick="event.stopPropagation(); api().open_in_explorer('${safePath}')">Open</button>
         <button class="btn-link" onclick="event.stopPropagation(); deleteGalleryCard('${safePath}')" style="color:var(--danger)">Remove</button>
@@ -822,16 +795,12 @@ function selectCard(e, idx) {
 
 async function openGalleryAddDialog() {
   addDialogType = 'gallery';
-  const title = document.getElementById('addModalTitle');
+  document.getElementById('addModalTitle').textContent = t('gallery.add_title');
   const input = document.getElementById('addModalInput');
-  const error = document.getElementById('addModalError');
-  title.textContent = t('gallery.add_title');
   input.placeholder = t('gallery.path_placeholder');
   input.value = '';
   input.classList.remove('error');
-  error.style.display = 'none';
-
-  // Add description field
+  document.getElementById('addModalError').style.display = 'none';
   let descRow = document.getElementById('galleryDescRow');
   if (!descRow) {
     descRow = document.createElement('div');
@@ -844,74 +813,71 @@ async function openGalleryAddDialog() {
     descInput.addEventListener('focus', () => descInput.style.borderColor = 'var(--accent)');
     descInput.addEventListener('blur', () => descInput.style.borderColor = 'var(--border)');
     descRow.appendChild(descInput);
-    document.getElementById('addModalInput').parentNode.insertBefore(descRow, document.getElementById('addModalInput').nextSibling);
+    input.parentNode.insertBefore(descRow, input.nextSibling);
   }
+  descRow.style.display = 'block';
   document.getElementById('galleryDescInput').value = '';
   document.getElementById('addModal').classList.add('show');
   setTimeout(() => input.focus(), 100);
 }
 
-async function pickIconPrompt(path, el) {
-  editingIconPath = path;
-  // Show icon picker in a simple modal or dropdown
-  let picker = document.getElementById('iconPickerModal');
-  if (!picker) {
-    picker = document.createElement('div');
-    picker.id = 'iconPickerModal';
-    picker.className = 'modal-overlay';
-    picker.innerHTML = `<div class="modal" style="width:320px">
-      <h3 id="iconPickerTitle">Choose Icon</h3>
-      <div class="icon-picker" id="iconPickerGrid">${ICON_POOL.map(ico => `<button class="icon-pick" data-icon="${ico}" onclick="setGalleryIcon('${ico}')">${ico}</button>`).join('')}</div>
-      <div class="modal-actions">
-        <button class="btn-link" onclick="closeIconPicker()">Cancel</button>
-      </div>
-    </div>`;
-    document.body.appendChild(picker);
-  }
+function buildIconPickerModal() {
+  if (document.getElementById('iconPickerModal')) return;
+  const picker = document.createElement('div');
+  picker.id = 'iconPickerModal';
+  picker.className = 'modal-overlay';
+  picker.innerHTML = `<div class="modal" style="width:340px">
+    <h3 id="iconPickerTitle">Choose Icon</h3>
+    <div class="icon-picker" id="iconPickerGrid">${ICON_POOL.map(ico => `<button class="icon-pick" data-icon="${ico}" onclick="confirmIconPick('${ico}')">${ico}</button>`).join('')}</div>
+    <button class="add-agent-btn" style="margin-top:8px;width:100%" onclick="uploadIconFile()">🖼 Upload Image...</button>
+    <div class="modal-actions"><button class="btn-link" onclick="closeIconPicker()">Cancel</button></div>
+  </div>`;
+  document.body.appendChild(picker);
+}
+
+function openIconPicker(callback) {
+  onIconPicked = callback;
+  buildIconPickerModal();
   document.getElementById('iconPickerTitle').textContent = t('gallery.edit_icon');
   document.getElementById('iconPickerModal').classList.add('show');
 }
 
-function closeIconPicker() {
-  document.getElementById('iconPickerModal').classList.remove('show');
-  editingIconPath = null;
+function closeIconPicker() { document.getElementById('iconPickerModal').classList.remove('show'); onIconPicked = null; }
+
+async function pickGalleryIcon(path) {
+  openIconPicker(async (icon) => {
+    await api().update_gallery_skill(path, 'icon', icon);
+    const gs = await api().get_gallery_state();
+    gallerySkills = gs.skills;
+    renderGallery();
+  });
 }
 
-async function setGalleryIcon(icon) {
-  if (editingIconPath) {
-    await api().update_gallery_skill(editingIconPath, 'icon', icon);
-    gallerySkills = await api().get_gallery_state();
-    renderGallery();
-  }
+async function confirmIconPick(icon) {
+  if (onIconPicked) await onIconPicked(icon);
   closeIconPicker();
+}
+
+async function uploadIconFile() {
+  const filePath = await api().pick_icon_file();
+  if (filePath) await confirmIconPick(filePath);
 }
 
 function editDesc(e, path) {
   const el = e.currentTarget;
   const current = el.textContent === 'Add description...' ? '' : el.textContent;
   const input = document.createElement('input');
-  input.type = 'text';
-  input.value = current;
+  input.type = 'text'; input.value = current;
   input.style.cssText = 'width:100%;height:28px;padding:0 6px;border:1px solid var(--accent);border-radius:4px;background:var(--bg-input);color:var(--text-primary);font-size:11px;font-family:var(--font-sans);outline:none;';
-  el.innerHTML = '';
-  el.appendChild(input);
-  input.focus();
-  input.select();
-
+  el.innerHTML = ''; el.appendChild(input); input.focus(); input.select();
   async function save() {
     const val = input.value.trim();
     el.textContent = val || 'Add description...';
     if (!val && !current) { el.innerHTML = '<span style="opacity:0.3">Add description...</span>'; return; }
-    if (val !== current) {
-      gallerySkills = await api().update_gallery_skill(path, 'description', val);
-    }
+    if (val !== current) gallerySkills = await api().update_gallery_skill(path, 'description', val);
   }
-
   input.addEventListener('blur', save);
-  input.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Enter') { input.blur(); }
-    if (ev.key === 'Escape') { input.value = current; input.blur(); }
-  });
+  input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') input.blur(); if (ev.key === 'Escape') { input.value = current; input.blur(); }});
 }
 
 function renderGroupTabs() {
@@ -924,12 +890,7 @@ function renderGroupTabs() {
   html += `<button class="group-tab-add" onclick="addGroupDialog()">+ 新建分组</button>`;
   container.innerHTML = html;
 }
-
-function switchGroup(idx) {
-  currentGroupIdx = idx;
-  renderGroupTabs();
-  renderGallery();
-}
+function switchGroup(idx) { currentGroupIdx = idx; renderGroupTabs(); renderGallery(); }
 
 async function addGroupDialog() {
   const name = prompt(t('gallery.add_title') || 'Group name', '');
@@ -943,177 +904,196 @@ async function editGroup(idx) {
   const action = confirm(`编辑 "${g.name}"？\nOK = 重命名\nCancel = 删除`);
   if (action) {
     const name = prompt('新名称', g.name);
-    if (name && name.trim()) {
-      groups = await api().update_group(idx, 'name', name.trim());
-      renderGroupTabs();
-    }
+    if (name && name.trim()) { groups = await api().update_group(idx, 'name', name.trim()); renderGroupTabs(); }
   } else {
     if (confirm(`确定删除分组 "${g.name}"？skills 不会被删除。`)) {
       groups = await api().remove_group(idx);
-      if (currentGroupIdx === idx) currentGroupIdx = -1;
-      else if (currentGroupIdx > idx) currentGroupIdx--;
-      renderGroupTabs();
-      renderGallery();
+      if (currentGroupIdx === idx) currentGroupIdx = -1; else if (currentGroupIdx > idx) currentGroupIdx--;
+      renderGroupTabs(); renderGallery();
     }
   }
 }
 
-function groupDragOver(e) {
-  e.preventDefault();
-  if (currentGroupIdx >= 0) e.currentTarget.classList.add('drag-over');
-}
-function groupDragLeave(e) {
-  e.currentTarget.classList.remove('drag-over');
-}
+function groupDragOver(e) { e.preventDefault(); if (currentGroupIdx >= 0) e.currentTarget.classList.add('drag-over'); }
+function groupDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
 async function groupDrop(e, toGroupIdx) {
-  e.preventDefault();
-  e.currentTarget.classList.remove('drag-over');
-  const fromIdx = dragFromIdx;
-  dragFromIdx = -1;
+  e.preventDefault(); e.currentTarget.classList.remove('drag-over');
+  const fromIdx = dragFromIdx; dragFromIdx = -1;
   if (fromIdx < 0) return;
-  // Get skill path from current view
   let skills = gallerySkills;
-  if (currentGroupIdx >= 0 && currentGroupIdx < groups.length) {
-    skills = gallerySkills.filter(s => groups[currentGroupIdx].skill_paths.includes(s.path));
-  }
+  if (currentGroupIdx >= 0 && currentGroupIdx < groups.length) skills = gallerySkills.filter(s => groups[currentGroupIdx].skill_paths.includes(s.path));
   if (fromIdx < skills.length) {
     const path = skills[fromIdx].path;
     await api().add_skill_to_group(toGroupIdx, path);
     groups = await api().get_groups();
-    if (currentGroupIdx >= 0) {
-      // Remove from current group
-      await api().remove_skill_from_group(currentGroupIdx, path);
-      groups = await api().get_groups();
-    }
-    renderGroupTabs();
-    renderGallery();
+    if (currentGroupIdx >= 0) { await api().remove_skill_from_group(currentGroupIdx, path); groups = await api().get_groups(); }
+    renderGroupTabs(); renderGallery();
   }
 }
 
-async function deleteGalleryCard(path) {
-  gallerySkills = await api().remove_gallery_skill(path);
-  renderGallery();
-}
+async function deleteGalleryCard(path) { gallerySkills = await api().remove_gallery_skill(path); renderGallery(); }
 
-function hideCtxMenu() {
-  document.getElementById('ctxMenu').classList.remove('show');
-}
+function hideCtxMenu() { document.getElementById('ctxMenu').classList.remove('show'); }
 
 function showCardContextMenu(e, path) {
-  e.preventDefault();
-  e.stopPropagation();
+  e.preventDefault(); e.stopPropagation();
   const safePath = jsesc(path);
   const menu = document.getElementById('ctxMenu');
   let html = '<div class="ctx-item" onclick="api().open_in_explorer(\'' + safePath + '\');hideCtxMenu()">Open in Explorer</div>';
   if (groups.length > 0) {
     html += '<div class="ctx-sep"></div><div class="ctx-item" style="color:var(--text-secondary);cursor:default;font-size:10px">Add to group</div>';
     groups.forEach((g, i) => {
-      const inGroup = g.skill_paths.includes(path);
-      html += '<div class="ctx-item" onclick="addToGroup(\'' + safePath + '\',' + i + ');hideCtxMenu()">' +
-        (inGroup ? '&#10003; ' : '') + g.icon + ' ' + esc(g.name) + '</div>';
+      html += '<div class="ctx-item" onclick="addToGroup(\'' + safePath + '\',' + i + ');hideCtxMenu()">' + (g.skill_paths.includes(path) ? '&#10003; ' : '') + g.icon + ' ' + esc(g.name) + '</div>';
     });
   }
   menu.innerHTML = html;
-  menu.style.left = e.clientX + 'px';
-  menu.style.top = e.clientY + 'px';
+  menu.style.left = e.clientX + 'px'; menu.style.top = e.clientY + 'px';
   menu.classList.add('show');
 }
 
-async function addToGroup(path, groupIdx) {
-  await api().add_skill_to_group(groupIdx, path);
-  groups = await api().get_groups();
-  renderGroupTabs();
-  renderGallery();
-}
+async function addToGroup(path, groupIdx) { await api().add_skill_to_group(groupIdx, path); groups = await api().get_groups(); renderGroupTabs(); renderGallery(); }
 
 // ── Drag & Drop ──────────────────────────
 let dragFromIdx = -1;
-
-function onDragStart(e, idx) {
-  dragFromIdx = idx;
-  e.target.classList.add('dragging');
-  e.dataTransfer.effectAllowed = 'move';
-  e.dataTransfer.setData('text/plain', idx);
-}
-
-function onDragOver(e) {
-  e.preventDefault();
-  e.dataTransfer.dropEffect = 'move';
-  const card = e.currentTarget.closest('.card');
-  if (card) card.classList.add('drag-hover');
-}
-
-function onDragLeave(e) {
-  e.currentTarget.classList.remove('drag-hover');
-}
-
+function onDragStart(e, idx) { dragFromIdx = idx; e.target.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', idx); }
+function onDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; const card = e.currentTarget.closest('.card'); if (card) card.classList.add('drag-hover'); }
+function onDragLeave(e) { e.currentTarget.classList.remove('drag-hover'); }
 async function onDrop(e, toIdx) {
-  e.preventDefault();
-  e.currentTarget.classList.remove('drag-hover');
+  e.preventDefault(); e.currentTarget.classList.remove('drag-hover');
   document.querySelectorAll('.card.dragging').forEach(c => c.classList.remove('dragging'));
   document.querySelectorAll('.drag-hover').forEach(c => c.classList.remove('drag-hover'));
-
-  const fromIdx = dragFromIdx;
-  dragFromIdx = -1;  // reset BEFORE await so onDragEnd won't revert
-
+  const fromIdx = dragFromIdx; dragFromIdx = -1;
   if (fromIdx < 0 || fromIdx === toIdx) return;
-
-  if (currentGroupIdx >= 0) {
-    await api().reorder_group_skill(currentGroupIdx, fromIdx, toIdx);
-    groups = await api().get_groups();
-  } else {
-    gallerySkills = await api().reorder_gallery_skill(fromIdx, toIdx);
-  }
+  if (currentGroupIdx >= 0) { await api().reorder_group_skill(currentGroupIdx, fromIdx, toIdx); groups = await api().get_groups(); }
+  else { gallerySkills = await api().reorder_gallery_skill(fromIdx, toIdx); }
   renderGallery();
 }
-
 function onDragEnd(e) {
-  document.querySelectorAll('.card.dragging, .drag-hover').forEach(c => {
-    c.classList.remove('dragging', 'drag-hover');
-  });
-  if (dragFromIdx >= 0) {
-    renderGallery();  // drag cancelled → restore original order from gallerySkills
-  }
-  dragFromIdx = -1;
-  e.preventDefault();
+  document.querySelectorAll('.card.dragging, .drag-hover').forEach(c => c.classList.remove('dragging', 'drag-hover'));
+  if (dragFromIdx >= 0) renderGallery();
+  dragFromIdx = -1; e.preventDefault();
   window.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
 }
 
-
-
-// ── Settings ────────────────────────────
+// ── Settings Page ───────────────────────
+let previousPage = 'gallery';
 function openSettings() {
   document.querySelector('input[name="lang"][value="' + state.language + '"]').checked = true;
   document.querySelector('input[name="theme"][value="' + state.appearance_mode + '"]').checked = true;
-  pendingLang = null;
-  pendingTheme = null;
-  document.getElementById('settingsModal').classList.add('show');
+  pendingLang = null; pendingTheme = null;
+  previousPage = currentPage;
+  showPage('settings');
+  renderAgentList();
 }
-
 function closeSettings() {
-  document.getElementById('settingsModal').classList.remove('show');
+  if (currentPage === 'settings') {
+    showPage(previousPage);
+    if (previousPage === 'agent') render(state);
+  }
   if (pendingTheme) applyTheme(state.appearance_mode);
 }
-
 function previewLanguage(lang) { pendingLang = lang; }
 function previewTheme(mode) { pendingTheme = mode; applyTheme(mode); }
 
 async function saveSettings() {
-  try {
-    const lang = pendingLang || state.language;
-    const theme = pendingTheme || state.appearance_mode;
-    await api().set_appearance(theme);
-    await api().set_language(lang);
-    state.language = lang;
-    state.appearance_mode = theme;
-    applyTheme(theme);
-    await updateUIText();
+  const lang = pendingLang || state.language;
+  const theme = pendingTheme || state.appearance_mode;
+  await api().set_appearance(theme);
+  await api().set_language(lang);
+  state.language = lang;
+  state.appearance_mode = theme;
+  applyTheme(theme);
+  await updateUIText();
+  renderSidebar();
+  closeSettings();
+}
+
+// ── Agent Management ────────────────────
+function renderAgentList() {
+  const agents = state.agents || [];
+  const container = document.getElementById('agentList');
+  container.innerHTML = agents.map((a, i) => `
+    <div class="agent-row">
+      <span class="agent-row-icon" onclick="pickAgentIcon('${jsesc(a.id)}')" title="Change icon" style="cursor:pointer">${renderIcon(a.icon || '🧠', 18)}</span>
+      <span class="agent-row-name">${esc(a.name)}</span>
+      <span class="agent-row-id">${esc(a.id)}</span>
+      <button class="btn-icon" onclick="renameAgent('${jsesc(a.id)}')" title="Rename">&#9998;</button>
+      <button class="btn-icon danger" onclick="deleteAgent('${jsesc(a.id)}')" title="Delete" ${agents.length <= 1 ? 'disabled style="opacity:0.25"' : ''}>&#10005;</button>
+    </div>
+  `).join('');
+}
+
+async function renameAgent(agentId) {
+  const agent = (state.agents || []).find(a => a.id === agentId);
+  if (!agent) return;
+  const name = prompt('Agent name', agent.name);
+  if (!name || !name.trim()) return;
+  state.agents = await api().update_agent(agentId, 'name', name.trim());
+  renderSidebar();
+  renderAgentList();
+  if (currentPage === 'agent' && state.agent === agentId) {
+    state = await api().switch_agent(agentId);
     render(state);
-    closeSettings();
-  } catch (err) {
-    console.error('saveSettings failed', err);
-    alert('Error saving settings: ' + err.message);
   }
+}
+
+async function pickAgentIcon(agentId) {
+  openIconPicker(async (icon) => {
+    state.agents = await api().update_agent(agentId, 'icon', icon);
+    renderSidebar();
+    renderAgentList();
+    if (currentPage === 'agent' && state.agent === agentId) {
+      state = await api().switch_agent(agentId);
+      render(state);
+    }
+  });
+}
+
+async function editAgentDialog(agentId) {
+  renameAgent(agentId);
+}
+
+async function addAgentDialog() {
+  const name = prompt(t('agents.name_placeholder'), '');
+  if (!name || !name.trim()) return;
+  const icon = randomIcon();
+  state.agents = await api().add_agent(name.trim(), icon);
+  await updateUIText();
+  renderSidebar();
+  renderAgentList();
+}
+
+async function editAgentDialog(agentId) {
+  const agent = (state.agents || []).find(a => a.id === agentId);
+  if (!agent) return;
+  const name = prompt('New name / icon', agent.name + ' ' + agent.icon);
+  if (!name || !name.trim()) return;
+  // Parse: last char(s) could be emoji for icon
+  const parts = name.trim().split(' ');
+  const newIcon = parts.length > 1 && parts[parts.length-1].length <= 4 ? parts.pop() : agent.icon;
+  const newName = parts.join(' ') || agent.name;
+  state.agents = await api().update_agent(agentId, 'name', newName);
+  state.agents = await api().update_agent(agentId, 'icon', newIcon);
+  renderSidebar();
+  renderAgentList();
+  if (currentPage === 'agent' && state.agent === agentId) {
+    state = await api().switch_agent(agentId);
+    render(state);
+  }
+}
+
+async function deleteAgent(agentId) {
+  if (!confirm(t('confirm.del_agent'))) return;
+  const result = await api().remove_agent(agentId);
+  if (result.error) { alert(result.error); return; }
+  state.agents = result;
+  // If we were viewing the deleted agent, switch to first
+  if (state.agent === agentId && result.length > 0) {
+    state = await api().switch_agent(result[0].id);
+  }
+  renderSidebar();
+  renderAgentList();
+  if (currentPage === 'agent') render(state);
 }
 
 // ── Theme ───────────────────────────────
@@ -1123,33 +1103,11 @@ function applyTheme(mode) {
   app.classList.add(mode === 'Dark' ? 'dark' : 'light');
 }
 
-// ── i18n Helpers ────────────────────────
-function t(key) {
-  const lang = state.language || 'en';
-  return (window._tr && window._tr[lang] && window._tr[lang][key]) || key;
-}
-
-function esc(s) {
-  const div = document.createElement('div');
-  div.appendChild(document.createTextNode(s));
-  return div.innerHTML;
-}
-
-function jsesc(s) {
-  // Escape backslashes for JavaScript string context (e.g. inside onclick="...")
-  return s.replace(/\\/g, '\\\\');
-}
-
+// ── i18n ────────────────────────────────
 async function updateUIText() {
   const tr = await api().get_translations(state.language);
   window._tr = { [state.language]: tr };
-
-  // sidebarTitle is a static emoji, not translated
-  document.querySelectorAll('.nav-btn').forEach(b => {
-    if (b.dataset.agent === 'claude') b.textContent = tr['nav.claude'];
-    if (b.dataset.agent === 'hermes') b.textContent = tr['nav.hermes'];
-  });
-  document.getElementById('gearBtn').title = tr['nav.settings'];
+  document.getElementById('settingsLabel').textContent = tr['nav.settings'];
   document.getElementById('skillsLabel').textContent = tr['skills'];
   document.getElementById('pluginsLabel').textContent = tr['plugins'];
   document.getElementById('btnAddSkill').textContent = tr['add_skill'];
@@ -1162,11 +1120,13 @@ async function updateUIText() {
   document.getElementById('settingsAppearanceLabel').textContent = tr['settings.appearance'];
   document.getElementById('themeLightLabel').textContent = tr['settings.light'];
   document.getElementById('themeDarkLabel').textContent = tr['settings.dark'];
+  document.getElementById('settingsAgentsLabel').textContent = tr['settings.agents'];
+  document.getElementById('btnAddAgent').textContent = tr['agents.add'];
   document.getElementById('settingsSaveBtn').textContent = tr['settings.save'];
   document.getElementById('settingsCancelBtn').textContent = tr['settings.cancel'];
   document.getElementById('addModalCancel').textContent = tr['settings.cancel'];
   document.getElementById('addModalConfirm').textContent = tr['add_skill'];
-  document.getElementById('navGallery').textContent = tr['nav.gallery'];
+  document.getElementById('navGallery').querySelector('.nav-name').textContent = tr['nav.gallery'];
   document.getElementById('galleryTitle').textContent = tr['gallery.title'];
   document.getElementById('galleryEmpty').textContent = tr['gallery.empty'];
   document.getElementById('btnGalleryAdd').textContent = tr['gallery.add_btn'];
@@ -1186,32 +1146,24 @@ async function waitForApi() {
 async function init() {
   await waitForApi();
   state = await api().get_state();
-  const tr = await api().get_translations(state.language);
-  window._tr = { [state.language]: tr };
+  window._tr = { [state.language]: await api().get_translations(state.language) };
   applyTheme(state.appearance_mode);
+  renderSidebar();
+  // 默认首页 → 总览
+  await switchGallery();
   updateUIText();
-  render(state);
 
-  // Global click to deselect + hide context menu
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.item') && !e.target.closest('.card')) {
-      selectedSkillIdx = -1;
-      selectedPluginIdx = -1;
-      selectedCardIdx = -1;
+      selectedSkillIdx = -1; selectedPluginIdx = -1; selectedCardIdx = -1;
       document.querySelectorAll('.item.selected, .card.selected').forEach(el => el.classList.remove('selected'));
     }
     if (!e.target.closest('.ctx-menu')) hideCtxMenu();
   });
 
-  // Escape to close modals
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeAddModal();
-      closeSettings();
-    }
-    if (e.key === 'Enter' && document.getElementById('addModal').classList.contains('show')) {
-      confirmAdd();
-    }
+    if (e.key === 'Escape') { closeAddModal(); closeIconPicker(); }
+    if (e.key === 'Enter' && document.getElementById('addModal').classList.contains('show')) confirmAdd();
   });
 }
 
