@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Manager — 文档</title>
+<style>
+  :root {
+    --sidebar-w: 260px;
+    --bg: #faf9f5;
+    --sidebar-bg: #f3f1ec;
+    --text: #1a1a18;
+    --text-secondary: #6b6961;
+    --border: #e0ddd4;
+    --accent: #3d5af1;
+    --accent-light: #3d5af112;
+    --code-bg: #f0ede7;
+    --radius: 8px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* Sidebar */
+  nav {
+    width: var(--sidebar-w); min-width: var( --sidebar-w);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    padding: 32px 28px;
+    position: sticky; top:0; height: 100vh;
+    overflow-y: auto;
+  }
+  nav .logo {
+    font-size: 16px; font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  nav .logo img { width: 24px; }
+  nav a {
+    display: block; padding: 6px 10px;
+    margin-bottom: 2px; border-radius: 6px;
+    font-size: 13px; color: var(--text-secondary);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav a:hover { background: #e8e4db; color: var(--text); }
+  nav a.active { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+  nav .nav-group {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-secondary);
+    margin: 20px 0 6px 10px;
+  }
+
+  /* Main content */
+  main {
+    flex: 1; max-width: 780px; padding: 48px 56px 120px;
+  }
+  main h1 {
+    font-size: 32px; font-weight: 700; letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  main .subtitle { font-size: 15px; color: var(--text-secondary); margin-bottom: 40px; }
+
+  section { margin-bottom: 48px; }
+  section h2 {
+    font-size: 22px; font-weight: 600; letter-spacing: -0.02em;
+    margin-bottom: 16px; padding-top: 16px;
+  }
+  section h3 {
+    font-size: 16px; font-weight: 600; margin: 20px 0 8px;
+  }
+  section p { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px; margin: 12px 0 20px;
+  }
+  th, td {
+    text-align: left; padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+  td:first-child { font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 12px; font-weight: 500; }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 20px;
+    overflow-x: auto; font-size: 13px;
+    font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
+    line-height: 1.6; margin: 8px 0 16px;
+  }
+  code {
+    font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
+    font-size: 12px;
+    background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  }
+  pre code { background: none; padding:0; font-size:13px; }
+
+  #arch-diagram {
+    background: #f3f1ec; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 32px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    line-height: 2; white-space: pre; overflow-x: auto;
+  }
+
+  @media (max-width: 860px) {
+    body { flex-direction: column; }
+    nav { width:100%; min-width:0; height:auto; position:static; padding:16px 20px; }
+    nav a { display: inline-block; margin-right: 4px; }
+    main { padding: 24px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">&#x1F9E0; Skill Manager</div>
+  <div class="nav-group">开始</div>
+  <a href="#quickstart">快速开始</a>
+  <a href="#installation">安装</a>
+  <div class="nav-group">功能</div>
+  <a href="#agent-mgmt">Agent 管理</a>
+  <a href="#gallery">总览</a>
+  <a href="#settings">设置</a>
+  <a href="#shortcuts">快捷键</a>
+  <div class="nav-group">开发者</div>
+  <a href="#mcp">MCP 接口</a>
+  <a href="#mcp-tools">MCP 工具</a>
+  <a href="#config">配置</a>
+  <a href="#build">打包分发</a>
+  <a href="#architecture">技术架构</a>
+</nav>
+
+<main>
+<h1>Skill Manager</h1>
+<p class="subtitle">桌面端 AI Agent Skill 与 Plugin 管理工具 &mdash; pywebview + HTML/CSS/JS 单页应用</p>
+
+<section id="quickstart">
+  <h2>快速开始</h2>
+  <pre><code>cd skill-manager
+pip install pywebview
+python main.pyw</code></pre>
+  <p>首次启动自动生成 <code>config.json</code>。之后双击 <code>main.pyw</code> 或 <code>启动.bat</code> 即可。</p>
+</section>
+
+<section id="installation">
+  <h2>安装</h2>
+  <table>
+    <tr><th>方式</th><th>说明</th></tr>
+    <tr><td>源码运行</td><td>Python 3.10+, pip install pywebview, python main.pyw</td></tr>
+    <tr><td>启动器</td><td>双击启动.bat，自动查找 Python 并安装依赖</td></tr>
+    <tr><td>exe</td><td>下载 Skill Manager.exe（20MB），双击即用，无需 Python</td></tr>
+  </table>
+</section>
+
+<section id="agent-mgmt">
+  <h2>Agent 管理</h2>
+  <p>左侧边栏切换 Claude Code / Hermes。每个 Agent 页面提供双面板布局：左侧 Skills，右侧 Plugins。</p>
+  <h3>添加 Skill</h3>
+  <p>点击 <code>+ 添加 Skill</code>，粘贴包含 <code>SKILL.md</code> 的目录路径。自动校验目录合法性。</p>
+  <h3>添加 Plugin</h3>
+  <p>点击 <code>+ 添加 Plugin</code>，粘贴 plugin 目录路径。自动扫描子目录下的所有 skill 并批量导入。刷新按钮可重新扫描已注册 plugin。</p>
+  <h3>删除</h3>
+  <p>手动添加的 skill 可直接删除。插件扫描的 skill 需通过删除 plugin 一并移除。删除 plugin 时会确认并清除关联 skill。</p>
+</section>
+
+<section id="gallery">
+  <h2>总览</h2>
+  <p>所有 skill 的聚合视图。自动从 Claude Code 和 Hermes 收集 skill 并按路径去重。</p>
+  <table>
+    <tr><th>功能</th><th>操作</th></tr>
+    <tr><td>卡片网格</td><td>两列固定布局，展示图标、名称、描述、归属标签</td></tr>
+    <tr><td>行内编辑</td><td>单击或右键描述区域直接编辑，Enter 保存、Esc 取消</td></tr>
+    <tr><td>自定义分组</td><td>创建分组标签，将 skill 归入不同分组，标签在卡片上显示</td></tr>
+    <tr><td>拖拽排序</td><td>拖拽卡片到新位置，支持跨分组移动，排序持久化到 config.json</td></tr>
+    <tr><td>右键菜单</td><td>右键卡片弹出操作菜单，快速添加至分组、打开目录</td></tr>
+    <tr><td>图标更换</td><td>点击卡片图标打开 emoji 选择器，从 16 个预设中选取</td></tr>
+  </table>
+</section>
+
+<section id="settings">
+  <h2>设置</h2>
+  <p>点击右上角齿轮图标进入设置弹窗。</p>
+  <table>
+    <tr><th>选项</th><th>可选值</th></tr>
+    <tr><td>语言</td><td>中文 / English</td></tr>
+    <tr><td>外观</td><td>浅色 / 深色</td></tr>
+  </table>
+  <p>设置即时生效，自动持久化到 <code>config.json</code>。</p>
+</section>
+
+<section id="shortcuts">
+  <h2>快捷键</h2>
+  <table>
+    <tr><th>操作</th><th>方式</th></tr>
+    <tr><td>编辑描述</td><td>左键或右键点击描述区域</td></tr>
+    <tr><td>打开目录</td><td>双击卡片</td></tr>
+    <tr><td>删除卡片</td><td>悬停卡片后点击 Remove</td></tr>
+    <tr><td>拖拽排序</td><td>拖拽卡片至目标位置</td></tr>
+    <tr><td>更换图标</td><td>点击卡片图标区域</td></tr>
+    <tr><td>右键菜单</td><td>右键卡片空白区域</td></tr>
+  </table>
+</section>
+
+<section id="mcp">
+  <h2>MCP 接口</h2>
+  <p>项目内置 MCP stdio 服务器（<code>mcp_server.py</code>），CLI Agent 可直接操控软件数据。在项目根目录的 <code>.mcp.json</code> 中注册：</p>
+  <pre><code>{
+  "mcpServers": {
+    "skill-manager": {
+      "command": "python",
+      "args": ["./mcp_server.py"]
+    }
+  }
+}</code></pre>
+</section>
+
+<section id="mcp-tools">
+  <h2>MCP 工具</h2>
+  <table>
+    <tr><th>工具</th><th>参数</th><th>说明</th></tr>
+    <tr><td>list_skills</td><td>agent</td><td>列出 agent 的所有 skill</td></tr>
+    <tr><td>add_skill</td><td>agent, path</td><td>添加 skill（自动校验 SKILL.md）</td></tr>
+    <tr><td>remove_skill</td><td>agent, name_or_path</td><td>删除 skill</td></tr>
+    <tr><td>list_plugins</td><td>agent</td><td>列出 agent 的所有 plugin</td></tr>
+    <tr><td>add_plugin</td><td>agent, path</td><td>添加 plugin（自动扫描子目录 skill）</td></tr>
+    <tr><td>remove_plugin</td><td>agent, name_or_path</td><td>删除 plugin 及其关联 skill</td></tr>
+    <tr><td>get_gallery</td><td>&mdash;</td><td>获取总览页所有 skill</td></tr>
+    <tr><td>add_to_gallery</td><td>path, description?</td><td>添加 skill 至总览</td></tr>
+    <tr><td>list_groups</td><td>&mdash;</td><td>列出所有分组</td></tr>
+    <tr><td>open_explorer</td><td>path</td><td>在资源管理器中打开目录</td></tr>
+  </table>
+  <h3>使用示例</h3>
+  <pre><code># 添加 skill 到 Claude Code
+mcp__skill-manager__add_skill({"agent": "claude", "path": "/my-skill"})
+
+# 查看总览
+mcp__skill-manager__get_gallery({})</code></pre>
+</section>
+
+<section id="config">
+  <h2>配置</h2>
+  <p>所有数据存储在 <code>config.json</code>，应用程序启动时自动读取、操作后自动保存。</p>
+  <pre><code>{
+  "claude":         {"skills": [...], "plugins": [...]},
+  "hermes":         {"skills": [...], "plugins": [...]},
+  "global_skills":  [...],
+  "groups":         [...],
+  "language":       "zh",
+  "appearance_mode": "Light"
+}</code></pre>
+</section>
+
+<section id="build">
+  <h2>打包分发</h2>
+  <p>项目使用 PyInstaller 打包为单文件可执行程序。</p>
+  <pre><code>pyinstaller --noconsole --onefile --name "Skill Manager" \
+  --add-data "index.html;." \
+  --hidden-import bottle \
+  main.pyw</code></pre>
+  <p>生成 <code>dist/Skill Manager.exe</code>（约 20MB），无需 Python 环境即可运行。</p>
+</section>
+
+<section id="architecture">
+  <h2>技术架构</h2>
+  <pre id="arch-diagram">┌─ 展示层 ──────────────────────────────────────┐
+│  pywebview frameless window (1400×900)        │
+│  index.html — 侧边栏 + 顶部栏 + 面板 + 弹窗   │
+├─ API 桥接层 ──────────────────────────────────┤
+│  window.pywebview.api ↔ Api 类                │
+├─ 业务逻辑层 ──────────────────────────────────┤
+│  SkillManager — skills / plugins / groups CRUD │
+│  config.json — JSON 持久化                    │
+├─ 外部接口 ────────────────────────────────────┤
+│  文件系统、PyInstaller 打包、MCP stdio 服务   │
+└──────────────────────────────────────────────┘</pre>
+  <p>详见 <a href="../skill-manager-architecture.html">架构图</a>（Paper.design 风格）。</p>
+</section>
+</main>
+</body>
+</html>
