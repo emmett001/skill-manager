@@ -3,7 +3,7 @@
     "skill-manager": {
       "command": "python",
       "args": [
-        "E:/AAA_VSCode/skill-management-tool/skill-manager/mcp_server.py"
+        "./mcp_server.py"
       ]
     }
   }
