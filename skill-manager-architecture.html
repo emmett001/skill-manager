@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Manager — 架构图</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #edebe1;
+  --surface: #f5f3eb;
+  --surface-hover: #faf8f2;
+  --text-primary: #1a1a18;
+  --text-secondary: #6b6961;
+  --text-tertiary: #9c9a90;
+  --border: #d4d1c7;
+  --accent-blue: #3d5af1;
+  --accent-green: #2d8a56;
+  --accent-amber: #c47d1a;
+  --accent-purple: #7c4dff;
+  --accent-indigo: #4f57f1;
+  --accent-teal: #1a8a7a;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(26,26,24,0.04),0 1px 2px rgba(26,26,24,0.03);
+  --shadow-md: 0 4px 16px rgba(26,26,24,0.06),0 2px 6px rgba(26,26,24,0.04);
+  --shadow-lg: 0 12px 40px rgba(26,26,24,0.08),0 4px 12px rgba(26,26,24,0.04);
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text-primary);
+  padding:60px 20px 80px; line-height:1.6;
+}
+
+.canvas { max-width:1060px; margin:0 auto; }
+
+.header { text-align:center; margin-bottom:48px; }
+.header h1 { font-size:32px; font-weight:600; letter-spacing:-0.02em; }
+.header .tagline { font-size:15px; color:var(--text-secondary); margin-top:8px; }
+
+/* ── Fade-up animation ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
+.section { animation:fadeUp 0.6s ease both; }
+.section-1 { animation-delay:0s; }
+.section-2 { animation-delay:0.15s; }
+.section-3 { animation-delay:0.3s; }
+.section-4 { animation-delay:0.45s; }
+.section-5 { animation-delay:0.6s; }
+
+/* ── Section tag ── */
+.section-tag {
+  display:inline-block; font-size:11px; font-weight:500; text-transform:uppercase;
+  letter-spacing:0.08em; padding:4px 10px; border-radius:6px; margin-bottom:12px;
+}
+.tag-blue { background:#3d5af11a; color:var(--accent-blue); border:1px solid #3d5af133; }
+.tag-green { background:#2d8a561a; color:var(--accent-green); border:1px solid #2d8a5633; }
+.tag-amber { background:#c47d1a1a; color:var(--accent-amber); border:1px solid #c47d1a33; }
+.tag-purple { background:#7c4dff1a; color:var(--accent-purple); border:1px solid #7c4dff33; }
+.tag-indigo { background:#4f57f11a; color:var(--accent-indigo); border:1px solid #4f57f133; }
+
+.section { margin-bottom:36px; }
+
+/* ── Cards row ── */
+.cards-row { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+.card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; min-width:200px; max-width:240px; flex:1;
+  box-shadow:var(--shadow-sm); transition:var(--transition);
+  position:relative; overflow:hidden;
+}
+.card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); background:var(--surface-hover); }
+
+.card-icon { font-size:22px; margin-bottom:10px; }
+.card-title { font-size:14px; font-weight:600; margin-bottom:4px; }
+.card-route {
+  font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-tertiary);
+  margin-bottom:8px; word-break:break-all;
+}
+.card-list { list-style:none; font-size:12px; color:var(--text-secondary); }
+.card-list li { padding:2px 0; padding-left:12px; position:relative; }
+.card-list li::before {
+  content:''; position:absolute; left:0; top:9px;
+  width:4px; height:4px; border-radius:50%;
+}
+
+/* Theme colors */
+.card-web::before { background:var(--accent-blue); }
+.card-web .card-title { color:var(--accent-blue); }
+.card-web .card-list li::before { background:var(--accent-blue); }
+
+.card-api::before { background:var(--accent-green); }
+.card-api .card-title { color:var(--accent-green); }
+.card-api .card-list li::before { background:var(--accent-green); }
+
+.card-db::before { background:var(--accent-amber); }
+.card-db .card-title { color:var(--accent-amber); }
+.card-db .card-list li::before { background:var(--accent-amber); }
+
+.card-git::before { background:var(--accent-purple); }
+.card-git .card-title { color:var(--accent-purple); }
+.card-git .card-list li::before { background:var(--accent-purple); }
+
+.card-cli::before { background:var(--accent-indigo); }
+.card-cli .card-title { color:var(--accent-indigo); }
+.card-cli .card-list li::before { background:var(--accent-indigo); }
+
+.card-teal::before { background:var(--accent-teal); }
+.card-teal .card-title { color:var(--accent-teal); }
+.card-teal .card-list li::before { background:var(--accent-teal); }
+
+/* ── Arrow ── */
+.flow-arrow {
+  display:flex; flex-direction:column; align-items:center; margin:8px 0;
+}
+.flow-arrow .line { width:2px; height:28px; background:var(--border); border-radius:1px; }
+.flow-arrow .arrow-head {
+  width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent;
+  border-top:8px solid var(--border);
+}
+.flow-arrow .label {
+  font-size:11px; color:var(--text-tertiary); font-family:'JetBrains Mono',monospace;
+  margin:4px 0;
+}
+
+/* ── Legend ── */
+.legend { display:flex; gap:20px; justify-content:center; margin-top:32px; flex-wrap:wrap; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-secondary); }
+.legend-dot { width:8px; height:8px; border-radius:50%; }
+.l-dot-blue { background:var(--accent-blue); }
+.l-dot-green { background:var(--accent-green); }
+.l-dot-amber { background:var(--accent-amber); }
+.l-dot-purple { background:var(--accent-purple); }
+.l-dot-indigo { background:var(--accent-indigo); }
+.l-dot-teal { background:var(--accent-teal); }
+
+/* ── Users ── */
+.users-row { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; }
+.user-card { text-align:center; }
+.user-avatar {
+  width:48px; height:48px; border-radius:50%; margin:0 auto 8px;
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.avatar-blue { background:linear-gradient(145deg,#3d5af1,#7c4dff); }
+.avatar-green { background:linear-gradient(145deg,#2d8a56,#1a8a7a); }
+.user-name { font-size:13px; font-weight:500; }
+.user-desc { font-size:11px; color:var(--text-secondary); }
+
+@media(max-width:768px) {
+  .cards-row { flex-direction:column; align-items:center; }
+  .card { max-width:100%; }
+}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+<div class="header">
+  <h1>Skill Manager</h1>
+  <div class="tagline">AI Agent Skill/Plugin 管理桌面工具 — pywebview + HTML/CSS/JS 单页应用</div>
+</div>
+
+<!-- Users -->
+<div class="section section-1">
+  <div class="users-row">
+    <div class="user-card">
+      <div class="user-avatar avatar-blue">&#x1F9E0;</div>
+      <div class="user-name">用户</div>
+      <div class="user-desc">拖拽、分组、管理 skills</div>
+    </div>
+  </div>
+</div>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:16px 0 24px">
+
+<!-- Layer 1: Window -->
+<div class="section section-2">
+  <div class="section-tag tag-indigo">展示层</div>
+  <div class="cards-row">
+    <div class="card card-web">
+      <div class="card-icon">&#x1F4BB;</div>
+      <div class="card-title">Frameless Window</div>
+      <div class="card-route">pywebview · 1400×900</div>
+      <ul class="card-list">
+        <li>无原生标题栏</li>
+        <li>可拖拽 HTML topbar</li>
+        <li>窗口控制按钮（─ □ ×）</li>
+      </ul>
+    </div>
+    <div class="card card-web">
+      <div class="card-icon">&#x1F310;</div>
+      <div class="card-title">index.html</div>
+      <div class="card-route">~590 行 CSS + JS</div>
+      <ul class="card-list">
+        <li>侧边栏 + 顶部栏</li>
+        <li>双栏面板 + 卡片网格</li>
+        <li>分组标签 + 弹窗</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Arrow -->
+<div class="flow-arrow">
+  <div class="label">window.pywebview.api</div>
+  <div class="line"></div>
+  <div class="arrow-head"></div>
+</div>
+
+<!-- Layer 2: API Bridge -->
+<div class="section section-3">
+  <div class="section-tag tag-green">API 层</div>
+  <div class="cards-row">
+    <div class="card card-api">
+      <div class="card-icon">&#x1F517;</div>
+      <div class="card-title">Api 类</div>
+      <div class="card-route">main.pyw · js_api 暴露</div>
+      <ul class="card-list">
+        <li>skill/plugin CRUD</li>
+        <li>gallery + 分组管理</li>
+        <li>文件资源管理器调用</li>
+        <li>语言/主题持久化</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Arrow -->
+<div class="flow-arrow">
+  <div class="line"></div>
+  <div class="arrow-head"></div>
+</div>
+
+<!-- Layer 3: Business Logic -->
+<div class="section section-4">
+  <div class="section-tag tag-amber">业务逻辑层</div>
+  <div class="cards-row">
+    <div class="card card-db">
+      <div class="card-icon">&#x1F4E6;</div>
+      <div class="card-title">SkillManager</div>
+      <div class="card-route">main.pyw · 数据模型</div>
+      <ul class="card-list">
+        <li>Agent skills/plugins 管理</li>
+        <li>global_skills 同步</li>
+        <li>分组 CRUD + 排序</li>
+        <li>删除历史记录</li>
+      </ul>
+    </div>
+    <div class="card card-db">
+      <div class="card-icon">&#x1F4C4;</div>
+      <div class="card-title">config.json</div>
+      <div class="card-route">JSON 持久化</div>
+      <ul class="card-list">
+        <li>skills · plugins · groups</li>
+        <li>language · appearance_mode</li>
+        <li>deleted_history</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Arrow -->
+<div class="flow-arrow">
+  <div class="line"></div>
+  <div class="arrow-head"></div>
+</div>
+
+<!-- Layer 4: External -->
+<div class="section section-5">
+  <div class="section-tag tag-purple">外部接口</div>
+  <div class="cards-row">
+    <div class="card card-git">
+      <div class="card-icon">&#x1F4C1;</div>
+      <div class="card-title">文件系统</div>
+      <div class="card-route">os.startfile / is_skill_dir</div>
+      <ul class="card-list">
+        <li>SKILL.md 检测</li>
+        <li>资源管理器打开</li>
+        <li>Plugin 目录扫描</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <div class="card-icon">&#x1F4E4;</div>
+      <div class="card-title">PyInstaller</div>
+      <div class="card-route">单文件打包</div>
+      <ul class="card-list">
+        <li>20MB standalone .exe</li>
+        <li>sys._MEIPASS 兼容</li>
+        <li>零依赖分发</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot l-dot-indigo"></span>展示层</div>
+  <div class="legend-item"><span class="legend-dot l-dot-green"></span>API 层</div>
+  <div class="legend-item"><span class="legend-dot l-dot-amber"></span>业务逻辑层</div>
+  <div class="legend-item"><span class="legend-dot l-dot-purple"></span>外部接口</div>
+  <div class="legend-item" style="font-family:'JetBrains Mono',monospace">↓ pywebview bridge</div>
+</div>
+
+</div>
+</body>
+</html>
