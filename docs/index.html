@@ -6,13 +6,14 @@
 <title>Skill Manager — 文档</title>
 <style>
   :root {
-    --sidebar-w: 240px;
+    --sidebar-w: 18rem;
+    --primary: 14 14 14;
     --bg: #ffffff;
-    --bg-soft: #fafaf9;
+    --bg-soft: #FDFDF7;
     --text: #1a1a18;
     --text-secondary: #6f6e69;
     --text-tertiary: #9c9b95;
-    --border: #eae9e4;
+    --border: rgb(128 128 128 / 0.08);
     --accent: #3d5af1;
     --accent-light: #3d5af10d;
     --accent-hover: #3d5af11a;
@@ -52,7 +53,7 @@
   nav {
     width: var(--sidebar-w); min-width: var(--sidebar-w);
     background: var(--bg-soft);
-    border-right: 1px solid var(--border);
+    border-right: 1px solid rgb(128 128 128 / 0.06);
     padding: 24px 60px 60px;
     position: sticky; top:0; height: calc(100vh - 65px);
     overflow-y: auto;
@@ -78,8 +79,8 @@
     text-decoration: none; line-height: 1.9;
     transition: background 0.12s, color 0.12s;
   }
-  nav a:hover { background: #efeeea; color: var(--text); }
-  nav a.active { background: #efeeea; color: var(--text); font-weight: 400; }
+  nav a:hover { background: rgb(var(--primary) / 0.04); color: var(--text); }
+  nav a.active { background: rgb(var(--primary) / 0.1); color: var(--text); font-weight: 400; }
 
   /* ── Main content ────────────── */
   main {
@@ -88,7 +89,7 @@
     padding: 48px 40px 120px;
   }
   .content {
-    max-width: 680px; width: 100%;
+    max-width: 42rem; width: 100%;
   }
   .content .subtitle {
     font-size: 15px; color: var(--text-secondary);
@@ -117,7 +118,7 @@
   }
   th, td {
     text-align: left; padding: 7px 12px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgb(128 128 128 / 0.06);
   }
   th {
     font-size: 11px; font-weight: 500;
