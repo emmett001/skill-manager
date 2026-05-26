@@ -57,8 +57,13 @@
     border-right: 1px solid rgb(128 128 128 / 0.06);
     padding: 24px 0 60px 100px;
     position: sticky; top: 65px; height: calc(100vh - 65px);
-    overflow-y: auto;
+    overflow-y: auto; scrollbar-gutter: stable;
     display: flex; flex-direction: column;
+
+  nav::-webkit-scrollbar { width: 50px; }
+  nav::-webkit-scrollbar-track { background: transparent; }
+  nav::-webkit-scrollbar-thumb { background: rgb(128 128 128 / 0.2); border-radius: 25px; border: 18px solid transparent; background-clip: padding-box; }
+  nav::-webkit-scrollbar-thumb:hover { background: rgb(128 128 128 / 0.35); background-clip: padding-box; }
   }
   nav .logo {
     font-size: 13px; font-weight: 600;
