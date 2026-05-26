@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI 术语参考 — Skill Manager Docs</title>
+<style>
+  :root {
+    --sidebar-w: 18rem;
+    --primary: 14 14 14;
+    --bg: #ffffff;
+    --bg-soft: #FDFDF7;
+    --text: #1a1a18;
+    --text-secondary: #6f6e69;
+    --text-tertiary: #9c9b95;
+    --accent: #3d5af1;
+    --code-bg: #f6f5f1;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --callout: #3d5af1;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex; flex-direction: column; min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Top header bar ─────────── */
+  #top-header {
+    width: 100%; border-bottom: 1px solid rgb(128 128 128 / 0.06);
+    padding: 20px 60px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg);
+    position: relative;
+  }
+  #top-header img { width: 28px; height:28px; }
+  #top-header h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+
+  /* ── Body wrapper ────────────── */
+  #body-wrap { display: flex; flex: 1; position: relative; }
+
+  /* ── Sidebar ────────────────── */
+  nav {
+    width: var(--sidebar-w); min-width: var(--sidebar-w);
+    background: var(--bg-soft);
+    border-right: 1px solid rgb(128 128 128 / 0.06);
+    padding: 24px 60px 60px;
+    position: sticky; top:0; height: calc(100vh - 65px);
+    overflow-y: auto;
+  }
+  nav .nav-group {
+    font-size: 13px; font-weight: 600;
+    color: var(--text);
+    margin: 24px 0 4px 6px;
+  }
+  nav a {
+    display: block; padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 12px; font-weight: 400; color: var(--text-secondary);
+    text-decoration: none; line-height: 1.9;
+    transition: background 0.12s, color 0.12s;
+  }
+  nav a:hover { background: rgb(var(--primary) / 0.04); color: var(--text); }
+  nav a.active { background: rgb(var(--primary) / 0.1); color: var(--text); }
+
+  /* ── Content ─────────────────── */
+  main {
+    flex: 1; display: flex; justify-content: center;
+    padding: 48px 40px 120px;
+  }
+  .content { max-width: 42rem; width: 100%; }
+  .content .subtitle {
+    font-size: 15px; color: var(--text-secondary);
+    margin-bottom: 40px; line-height: 1.7;
+  }
+  section { margin-bottom: 56px; }
+  section h2 {
+    font-size: 20px; font-weight: 600; letter-spacing: -0.02em;
+    line-height: 1.4; margin-bottom: 14px; padding-top: 12px;
+  }
+  section h3 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+  section p { font-size: 14px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 14px; }
+
+  /* ── Table ───────────────────── */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0 20px; }
+  th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid rgb(128 128 128 / 0.06); }
+  th { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); border-bottom: 1px solid rgb(128 128 128 / 0.08); }
+  td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: var(--text); }
+
+  pre {
+    background: var(--code-bg); border-radius: var(--radius);
+    padding: 16px 20px; overflow-x: auto;
+    font-size: 13px; font-family: 'JetBrains Mono', monospace; line-height: 1.7;
+    margin: 8px 0 18px;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    background: var(--code-bg); padding: 2px 5px; border-radius: 4px;
+  }
+  pre code { background:none; padding:0; font-size:13px; }
+
+  /* ── Annotation System ───────── */
+  .annot {
+    position: absolute; pointer-events: none; z-index: 100;
+  }
+  .annot-label {
+    background: var(--callout); color: #fff;
+    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px;
+    white-space: nowrap; display: inline-block;
+    box-shadow: 0 2px 8px rgba(61,90,241,0.3);
+  }
+  .annot-line {
+    position: absolute;
+    border-left: 2px dashed var(--callout);
+    border-bottom: 2px dashed var(--callout);
+  }
+  .annot-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--callout);
+    position: absolute;
+    box-shadow: 0 0 0 3px rgba(61,90,241,0.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- Annotation: Top Header Bar -->
+<div style="position:absolute; top:12px; left:60px; z-index:100; display:flex; align-items:center; gap:8px;">
+  <div class="annot-label">#top-header · Top Header Bar</div>
+  <div style="font-size:10px;color:#3d5af1;font-weight:500;">&#8593; 页面顶部横条，含 logo + 标题</div>
+</div>
+
+<header id="top-header">
+  <img src="icon2.png" alt="">
+  <h1>Skill Manager</h1>
+</header>
+
+<div id="body-wrap">
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- Annotation: Sidebar -->
+<div style="position:absolute; top:100px; left:180px; z-index:100;">
+  <div class="annot-label">nav · Sidebar</div>
+  <div style="font-size:10px;color:#3d5af1;margin-top:2px;">&#8592; 左侧导航栏，288px，sticky</div>
+</div>
+
+<nav>
+  <!-- Annotation: Group Header -->
+  <div style="position:relative; margin-top:-20px; margin-bottom:-28px; margin-left:24px;">
+    <div class="annot-label" style="font-size:10px;">.nav-group · Sidebar Group Header</div>
+    <div style="font-size:9px;color:#3d5af1;">&#8593; 导航分组标题：13px / font-weight 600</div>
+  </div>
+  <div class="nav-group">开始</div>
+
+  <!-- Annotation: Nav Item -->
+  <div style="position:relative; margin-left:24px; margin-bottom:-28px;">
+    <div class="annot-label" style="font-size:10px;">nav a · Nav Item / Nav Link</div>
+    <div style="font-size:9px;color:#3d5af1;">&#8593; 导航子项：12px / 400</div>
+  </div>
+  <a href="#quickstart">快速开始</a>
+  <a href="#installation">安装</a>
+
+  <div style="margin-top:8px; margin-left:24px; margin-bottom:-8px;">
+    <div class="annot-label" style="font-size:10px;">nav a.active · Active State</div>
+    <div style="font-size:9px;color:#3d5af1;">&#8593; 选中态：bg: rgb(primary)/0.1 极轻胶囊</div>
+  </div>
+  <div class="nav-group" style="margin-top:12px;">功能</div>
+  <a href="#agent-mgmt" class="active">Agent 管理</a>
+  <a href="#gallery">总览</a>
+  <a href="#settings">设置</a>
+
+  <div class="nav-group">开发者</div>
+  <a href="#mcp">MCP 接口</a>
+  <a href="#mcp-tools">MCP 工具</a>
+  <a href="#config">配置</a>
+  <a href="#build">打包分发</a>
+  <a href="#architecture">技术架构</a>
+</nav>
+
+<main>
+<div class="content">
+
+  <!-- Annotation: Content Area -->
+  <div style="margin-bottom:16px;">
+    <span class="annot-label" style="font-size:10px;">.content · Content Area</span>
+    <span style="font-size:10px;color:#3d5af1;margin-left:6px;">max-width: 42rem (672px) 正文阅读区</span>
+  </div>
+
+  <!-- Annotation: Subtitle -->
+  <div style="margin-bottom:-32px; margin-top:8px;">
+    <span class="annot-label" style="font-size:10px;">.subtitle · Subtitle / Tagline</span>
+    <span style="font-size:10px;color:#3d5af1;margin-left:6px;">页面副标题：15px / --text-secondary</span>
+  </div>
+  <p class="subtitle">桌面端 AI Agent Skill 与 Plugin 管理工具。</p>
+
+  <!-- Annotation: Section -->
+  <div style="margin-bottom:-40px; margin-top:48px;">
+    <span class="annot-label" style="font-size:10px;">section · Section</span>
+    <span style="font-size:10px;color:#3d5af1;margin-left:6px;">文档章节块，margin-bottom: 56px</span>
+  </div>
+  <section id="quickstart">
+    <!-- Annotation: Section Heading -->
+    <div style="margin-bottom:-22px;">
+      <span class="annot-label" style="font-size:10px;">section h2 · Section Heading</span>
+      <span style="font-size:10px;color:#3d5af1;margin-left:6px;">20px / 600 weight</span>
+    </div>
+    <h2>快速开始</h2>
+
+    <!-- Annotation: Code Block -->
+    <div style="margin-bottom:-20px; margin-top:8px;">
+      <span class="annot-label" style="font-size:10px;">pre &gt; code · Code Block</span>
+      <span style="font-size:10px;color:#3d5af1;margin-left:6px;">JetBrains Mono / 暖灰底 / radius 10px</span>
+    </div>
+    <pre><code>cd skill-manager
+pip install pywebview
+python main.pyw</code></pre>
+
+    <p>首次启动自动生成 <code>config.json</code>。</p>
+  </section>
+
+  <section id="installation">
+    <h2>安装</h2>
+
+    <!-- Annotation: Table -->
+    <div style="margin-bottom:-22px;">
+      <span class="annot-label" style="font-size:10px;">table · Table</span>
+      <span style="font-size:10px;color:#3d5af1;margin-left:6px;">参数/功能对照表</span>
+    </div>
+    <table>
+      <!-- Annotation: Table Header -->
+      <tr>
+        <th style="position:relative;">
+          <span class="annot-label" style="font-size:9px;position:absolute;top:-18px;left:0;">th · Table Header</span>
+          方式
+        </th>
+        <th>说明</th>
+      </tr>
+      <tr><td>源码运行</td><td>Python 3.10+, pip install, python main.pyw</td></tr>
+      <tr><td>启动器</td><td>双击启动.bat，自动安装依赖</td></tr>
+      <tr><td>exe 分发</td><td>20MB 单文件，无需 Python</td></tr>
+    </table>
+  </section>
+
+  <section id="shortcuts">
+    <h2>快捷键</h2>
+    <table>
+      <tr>
+        <th>操作</th>
+        <th>方式</th>
+      </tr>
+      <tr><td>编辑描述</td><td>左键或右键点击描述区域</td></tr>
+      <tr><td>打开目录</td><td>双击卡片</td></tr>
+    </table>
+  </section>
+
+</div>
+</main>
+</div>
+</body>
+</html>
