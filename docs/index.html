@@ -1,200 +1,200 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="light">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Skill Manager — 文档</title>
 <style>
   :root {
-    --primary: 14 14 14;
-    --background-light: 253 253 247;
-    --sidebar-w: 18rem;
-    --gray-50: 243 243 243;
-    --gray-100: 238 238 238;
-    --gray-200: 222 222 222;
-    --gray-300: 206 206 206;
-    --gray-400: 158 158 158;
-    --gray-500: 112 112 112;
-    --gray-600: 80 80 80;
-    --gray-700: 62 62 62;
-    --gray-800: 37 37 37;
-    --gray-900: 23 23 23;
-    --scroll-mt: 9.5rem;
+    --sidebar-w: 240px;
+    --bg: #ffffff;
+    --bg-soft: #fafaf9;
+    --text: #1a1a18;
+    --text-secondary: #6f6e69;
+    --text-tertiary: #9c9b95;
+    --border: #eae9e4;
+    --accent: #3d5af1;
+    --accent-light: #3d5af10d;
+    --accent-hover: #3d5af11a;
+    --code-bg: #f6f5f1;
+    --radius: 10px;
+    --radius-sm: 6px;
   }
+
   * { margin:0; padding:0; box-sizing:border-box; }
+
   body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    background: rgb(var(--background-light));
-    color: rgb(var(--gray-800));
+    font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     display: flex; flex-direction: column; min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* ── Top navbar ───────────────── */
-  #navbar {
-    position: sticky; top: 0; z-index: 30;
-    width: 100%; height: 4rem;
-    display: flex; align-items: center;
-    border-bottom: 1px solid rgb(var(--gray-500) / 0.05);
-    background: rgb(var(--background-light));
-    padding: 0 1.5rem;
+  /* ── Top header bar ─────────── */
+  #top-header {
+    width: 100%; border-bottom: 1px solid var(--border);
+    padding: 20px 60px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg);
   }
-  #navbar .logo {
-    display: flex; align-items: center; gap: .5rem;
-    font-size: .875rem; font-weight: 600; color: rgb(var(--gray-900));
-    text-decoration: none;
+  #top-header img { width: 28px; height:28px; }
+  #top-header h1 {
+    font-size: 18px; font-weight: 600;
+    letter-spacing: -0.02em; color: var(--text);
   }
-  #navbar img { width: 1.5rem; height: 1.5rem; }
 
-  /* ── Layout ───────────────────── */
+  /* ── Body: sidebar + content ── */
   #body-wrap { display: flex; flex: 1; }
 
-  /* ── Sidebar ──────────────────── */
+  /* ── Sidebar ────────────────── */
   nav {
     width: var(--sidebar-w); min-width: var(--sidebar-w);
-    position: sticky; top: 4rem; height: calc(100vh - 4rem);
-    overflow-y: auto; padding: 1.5rem 0 3rem;
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border);
+    padding: 24px 60px 60px;
+    position: sticky; top:0; height: calc(100vh - 65px);
+    overflow-y: auto;
+    display: flex; flex-direction: column;
   }
-  nav .sidebar-group { margin-bottom: 1.5rem; }
-  nav .sidebar-group-header {
-    font-size: .8125rem; font-weight: 600;
-    color: rgb(var(--gray-900));
-    padding: 0 1rem; margin-bottom: .625rem;
+  nav .logo {
+    font-size: 13px; font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  nav .logo img { width: 20px; height:20px; }
+  nav .nav-group {
+    font-size: 13px; font-weight: 600;
+    color: var(--text);
+    margin: 24px 0 4px 6px;
   }
   nav a {
-    display: flex; align-items: center; gap: .625rem;
-    padding: .375rem .75rem; margin: 0 .5rem;
-    border-radius: .75rem;
-    font-size: .8125rem; line-height: 1.6;
-    font-weight: 400; color: rgb(var(--gray-700));
-    text-decoration: none;
-    transition: background .12s, color .12s;
+    display: block; padding: 4px 8px; margin-bottom: 0;
+    border-radius: var(--radius-sm);
+    font-size: 12px; font-weight: 400; color: var(--text-secondary);
+    text-decoration: none; line-height: 1.9;
+    transition: background 0.12s, color 0.12s;
   }
-  nav a:hover { background: rgb(var(--gray-600) / 0.05); color: rgb(var(--gray-900)); }
-  nav a.active { background: rgb(var(--primary) / 0.1); color: rgb(var(--primary)); }
+  nav a:hover { background: #efeeea; color: var(--text); }
+  nav a.active { background: #efeeea; color: var(--text); font-weight: 400; }
 
-  /* ── Main content ─────────────── */
+  /* ── Main content ────────────── */
   main {
-    flex: 1; padding: 3rem 2rem 6rem;
+    flex: 1;
     display: flex; justify-content: center;
+    padding: 48px 40px 120px;
   }
   .content {
-    max-width: 42rem; width: 100%;
-  }
-  .content h1 {
-    font-size: 2rem; font-weight: 700;
-    letter-spacing: -0.025em; line-height: 1.3;
-    color: rgb(var(--gray-900)); margin-bottom: .5rem;
+    max-width: 680px; width: 100%;
   }
   .content .subtitle {
-    font-size: .9375rem; color: rgb(var(--gray-500));
-    margin-bottom: 2rem; line-height: 1.7;
+    font-size: 15px; color: var(--text-secondary);
+    margin-bottom: 40px; line-height: 1.7;
   }
 
-  section { margin-bottom: 3rem; scroll-margin-top: 5rem; }
+  section { margin-bottom: 56px; }
   section h2 {
-    font-size: 1.125rem; font-weight: 600;
-    letter-spacing: -0.015em; line-height: 1.5;
-    color: rgb(var(--gray-900)); margin-bottom: .75rem;
-    padding-top: .5rem; border-top: 1px solid rgb(var(--gray-500) / 0.08);
+    font-size: 20px; font-weight: 600;
+    letter-spacing: -0.02em; line-height: 1.4;
+    margin-bottom: 14px; padding-top: 12px;
   }
   section h3 {
-    font-size: .9375rem; font-weight: 600;
-    margin: 1.25rem 0 .5rem; line-height: 1.5;
-    color: rgb(var(--gray-800));
+    font-size: 15px; font-weight: 600;
+    margin: 24px 0 8px; line-height: 1.5;
   }
   section p {
-    font-size: .875rem; color: rgb(var(--gray-600));
-    line-height: 1.75; margin-bottom: .875rem;
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.8; margin-bottom: 14px;
   }
 
-  /* ── Table ────────────────────── */
+  /* ── Table ───────────────────── */
   table {
     width: 100%; border-collapse: collapse;
-    font-size: .8125rem; margin: .5rem 0 1.25rem;
+    font-size: 13.5px; margin: 10px 0 20px;
   }
-  th, td { text-align: left; padding: .5rem .75rem; vertical-align: top; }
+  th, td {
+    text-align: left; padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+  }
   th {
-    font-size: .6875rem; font-weight: 500;
-    text-transform: uppercase; letter-spacing: .04em;
-    color: rgb(var(--gray-400)); padding-bottom: .375rem;
-    border-bottom: 1px solid rgb(var(--gray-500) / 0.08);
-  }
-  td {
-    border-bottom: 1px solid rgb(var(--gray-500) / 0.06);
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--text-tertiary);
   }
   td:first-child {
-    font-family: "JetBrains Mono", "Cascadia Code", monospace;
-    font-size: .75rem; font-weight: 500; color: rgb(var(--gray-800));
+    font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 12px; font-weight: 500; color: var(--text);
   }
 
-  /* ── Code ─────────────────────── */
+  /* ── Code ────────────────────── */
   pre {
-    background: rgb(var(--gray-50)); border-radius: .625rem;
-    padding: .875rem 1.125rem; overflow-x: auto;
-    font-size: .8125rem; font-family: "JetBrains Mono", "Cascadia Code", monospace;
-    line-height: 1.7; margin: .5rem 0 1rem;
-    border: 1px solid rgb(var(--gray-500) / 0.06);
+    background: var(--code-bg);
+    border-radius: var(--radius);
+    padding: 16px 20px; overflow-x: auto;
+    font-size: 13px; font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+    line-height: 1.7; margin: 8px 0 18px;
   }
   code {
-    font-family: "JetBrains Mono", "Cascadia Code", monospace;
-    font-size: .8125rem;
-    background: rgb(var(--gray-50)); padding: .125rem .3125rem; border-radius: .25rem;
+    font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 12.5px;
+    background: var(--code-bg); padding: 2px 5px; border-radius: 4px;
   }
-  pre code { background: none; padding: 0; font-size: inherit; }
+  pre code { background:none; padding:0; font-size:13px; }
 
+  /* ── Architecture block ──────── */
   .arch-block {
-    font-family: "JetBrains Mono", monospace; font-size: .75rem;
-    line-height: 2; white-space: pre; overflow-x: auto;
-    background: rgb(var(--gray-50)); border-radius: .625rem;
-    padding: 1rem 1.125rem; margin: .5rem 0 1rem;
-    border: 1px solid rgb(var(--gray-500) / 0.06);
+    background: #f6f5f1; border-radius: var(--radius);
+    padding: 24px 28px;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 12px; line-height: 2.1;
+    white-space: pre; overflow-x: auto;
+    margin: 10px 0 18px;
   }
   .arch-block a { font-family: inherit; }
 
-  @media (max-width: 768px) {
-    #body-wrap { flex-direction: column; }
-    nav { width: 100%; min-width: 0; height: auto; position: static; padding: .75rem 1rem; }
-    nav a { display: inline-block; margin: 0 2px 0 0 !important; }
-    main { padding: 1.5rem 1rem 4rem; }
+  @media (max-width: 780px) {
+    body { flex-direction: column; }
+    nav {
+      width:100%; min-width:0; height:auto; position:static;
+      padding:14px 16px; flex-direction:row; flex-wrap:wrap;
+    }
+    nav .logo { margin-bottom:0; margin-right:16px; }
+    nav .nav-group { display:none; }
+    nav a { display: inline-block; margin-right: 2px; }
+    main { padding: 28px 18px 80px; }
+    .content h1 { font-size: 26px; }
   }
 </style>
 </head>
 <body>
-<header id="navbar">
-  <a class="logo" href="#">
-    <img src="icon2.png" alt=""> Skill Manager
-  </a>
+<header id="top-header">
+  <img src="icon2.png" alt="">
+  <h1>Skill Manager</h1>
 </header>
 <div id="body-wrap">
 <nav>
-  <div class="sidebar-group">
-    <div class="sidebar-group-header">开始</div>
-    <a href="#quickstart" class="active">快速开始</a>
-    <a href="#installation">安装</a>
-  </div>
-  <div class="sidebar-group">
-    <div class="sidebar-group-header">功能</div>
-    <a href="#agent-mgmt">Agent 管理</a>
-    <a href="#gallery">总览</a>
-    <a href="#settings">设置</a>
-    <a href="#shortcuts">快捷键</a>
-  </div>
-  <div class="sidebar-group">
-    <div class="sidebar-group-header">开发者</div>
-    <a href="#mcp">MCP 接口</a>
-    <a href="#mcp-tools">MCP 工具</a>
-    <a href="#config">配置</a>
-    <a href="#build">打包分发</a>
-    <a href="#architecture">技术架构</a>
-  </div>
+  <div class="nav-group">开始</div>
+  <a href="#quickstart">快速开始</a>
+  <a href="#installation">安装</a>
+  <div class="nav-group">功能</div>
+  <a href="#agent-mgmt">Agent 管理</a>
+  <a href="#gallery">总览</a>
+  <a href="#settings">设置</a>
+  <a href="#shortcuts">快捷键</a>
+  <div class="nav-group">开发者</div>
+  <a href="#mcp">MCP 接口</a>
+  <a href="#mcp-tools">MCP 工具</a>
+  <a href="#config">配置</a>
+  <a href="#build">打包分发</a>
+  <a href="#architecture">技术架构</a>
 </nav>
+
 <main>
 <div class="content">
-
-  <h1>Skill Manager</h1>
-  <p class="subtitle">桌面端 AI Agent Skill 与 Plugin 管理工具 &mdash; pywebview + HTML/CSS/JS 单页应用</p>
+  <p class="subtitle">桌面端 AI Agent Skill 与 Plugin 管理工具。<br>pywebview + HTML/CSS/JS 单页应用，专注管理 Claude Code 与 Hermes 的 skills 和 plugins。</p>
 
 <section id="quickstart">
   <h2>快速开始</h2>
@@ -220,9 +220,9 @@ python main.pyw</code></pre>
   <h3>添加 Skill</h3>
   <p>点击 <code>+ 添加 Skill</code>，粘贴包含 <code>SKILL.md</code> 的目录路径。自动校验目录是否为合法 skill。</p>
   <h3>添加 Plugin</h3>
-  <p>点击 <code>+ 添加 Plugin</code>，粘贴 plugin 目录路径。自动扫描子目录下的所有 skill 并批量导入。</p>
+  <p>点击 <code>+ 添加 Plugin</code>，粘贴 plugin 目录路径。自动扫描子目录下的所有 skill 并批量导入。刷新按钮可重新扫描已注册 plugin。</p>
   <h3>删除</h3>
-  <p>手动添加的 skill 可直接删除。插件扫描的 skill 需通过删除 plugin 一并移除。</p>
+  <p>手动添加的 skill 可直接删除。插件扫描的 skill 需通过删除 plugin 一并移除。删除 plugin 时弹出确认并自动清除关联 skill。</p>
 </section>
 
 <section id="gallery">
@@ -232,7 +232,7 @@ python main.pyw</code></pre>
     <tr><th>功能</th><th>操作</th></tr>
     <tr><td>卡片网格</td><td>固定两列布局，展示图标、名称、描述、归属标签</td></tr>
     <tr><td>行内编辑</td><td>单击或右键描述区域直接编辑，Enter 保存，Esc 取消</td></tr>
-    <tr><td>自定义分组</td><td>创建分组标签，将 skill 归入不同分组</td></tr>
+    <tr><td>自定义分组</td><td>创建分组标签，将 skill 归入不同分组，标签在卡片上显示</td></tr>
     <tr><td>拖拽排序</td><td>拖拽卡片到新位置，支持跨分组移动，排序持久化</td></tr>
     <tr><td>右键菜单</td><td>右键卡片弹出操作菜单，快速添加至分组、打开目录</td></tr>
     <tr><td>图标更换</td><td>点击卡片图标打开 emoji 选择器</td></tr>
@@ -265,7 +265,7 @@ python main.pyw</code></pre>
 
 <section id="mcp">
   <h2>MCP 接口</h2>
-  <p>项目内置 MCP stdio 服务器（<code>mcp_server.py</code>），CLI Agent 可直接操控软件数据。</p>
+  <p>项目内置 MCP stdio 服务器（<code>mcp_server.py</code>），CLI Agent 可直接操控软件数据。在项目根目录的 <code>.mcp.json</code> 中注册：</p>
   <pre><code>{
   "mcpServers": {
     "skill-manager": {
@@ -340,6 +340,6 @@ mcp__skill-manager__get_gallery({})</code></pre>
 
 </div>
 </main>
-</div>
+</div><!-- #body-wrap -->
 </body>
 </html>
