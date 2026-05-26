@@ -48,19 +48,18 @@
     color: var(--text);
     margin-bottom: 28px;
     display: flex; align-items: center; gap: 7px;
-    padding: 0 6px;
   }
+  nav .logo img { width: 20px; height:20px; }
   nav .nav-group {
-    font-size: 11px; font-weight: 500;
-    color: var(--text-tertiary);
-    margin: 22px 0 4px 8px;
-    letter-spacing: 0.01em;
+    font-size: 13px; font-weight: 600;
+    color: var(--text);
+    margin: 24px 0 4px 6px;
   }
   nav a {
     display: block; padding: 4px 8px; margin-bottom: 0;
     border-radius: var(--radius-sm);
-    font-size: 13px; font-weight: 400; color: var(--text-secondary);
-    text-decoration: none; line-height: 1.8;
+    font-size: 12px; font-weight: 400; color: var(--text-secondary);
+    text-decoration: none; line-height: 1.9;
     transition: background 0.12s, color 0.12s;
   }
   nav a:hover { background: #efeeea; color: var(--text); }
@@ -69,20 +68,34 @@
   /* ── Main content ────────────── */
   main {
     flex: 1;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 0 120px;
+  }
+
+  /* Page header — full width */
+  .page-header {
+    width: 100%; padding: 56px 40px 48px;
     display: flex; justify-content: center;
-    padding: 64px 40px 120px;
   }
-  .content {
+  .page-header-inner {
     max-width: 680px; width: 100%;
+    display: flex; align-items: flex-start; gap: 18px;
   }
-  .content h1 {
-    font-size: 34px; font-weight: 700;
+  .page-icon {
+    width: 44px; height: 44px; margin-top: 6px; flex-shrink: 0;
+  }
+  .page-header h1 {
+    font-size: 36px; font-weight: 700;
     letter-spacing: -0.03em; line-height: 1.2;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .content .subtitle {
-    font-size: 16px; color: var(--text-secondary);
-    margin-bottom: 56px; line-height: 1.6;
+  .page-header .subtitle {
+    font-size: 15px; color: var(--text-secondary);
+    line-height: 1.7; margin-bottom: 0;
+  }
+
+  .content {
+    max-width: 680px; width: 100%; padding: 0 40px;
   }
 
   section { margin-bottom: 56px; }
@@ -161,7 +174,7 @@
 </head>
 <body>
 <nav>
-  <div class="logo">🧠 Skill Manager</div>
+  <div class="logo"><img src="icon2.png" alt="">Skill Manager</div>
   <div class="nav-group">开始</div>
   <a href="#quickstart">快速开始</a>
   <a href="#installation">安装</a>
@@ -179,10 +192,16 @@
 </nav>
 
 <main>
+<div class="page-header">
+  <div class="page-header-inner">
+    <img src="icon2.png" alt="" class="page-icon">
+    <div>
+      <h1>Skill Manager</h1>
+      <p class="subtitle">桌面端 AI Agent Skill 与 Plugin 管理工具。<br>pywebview + HTML/CSS/JS 单页应用，专注管理 Claude Code 与 Hermes 的 skills 和 plugins。</p>
+    </div>
+  </div>
+</div>
 <div class="content">
-
-  <h1>Skill Manager</h1>
-  <p class="subtitle">桌面端 AI Agent Skill 与 Plugin 管理工具。<br>pywebview + HTML/CSS/JS 单页应用，专注管理 Claude Code 与 Hermes 的 skills 和 plugins。</p>
 
 <section id="quickstart">
   <h2>快速开始</h2>
