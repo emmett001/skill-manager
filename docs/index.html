@@ -347,15 +347,26 @@ mcp__skill-manager__get_gallery({})</code></pre>
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('nav a[href^="#"]');
 const observer = new IntersectionObserver(entries => {
+  let topMost = null;
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      navLinks.forEach(a => a.classList.remove('active'));
-      const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
-      if (active) active.classList.add('active');
+      if (!topMost || entry.boundingClientRect.top < topMost.boundingClientRect.top) {
+        topMost = entry;
+      }
     }
   });
-}, { rootMargin: '-20% 0px -70% 0px' });
+  if (topMost) {
+    navLinks.forEach(a => a.classList.remove('active'));
+    const active = document.querySelector(`nav a[href="#${topMost.target.id}"]`);
+    if (active) active.classList.add('active');
+  }
+}, { rootMargin: '-10% 0px -60% 0px' });
 sections.forEach(s => observer.observe(s));
+
+// Set initial active on load
+const hash = window.location.hash || '#quickstart';
+const initial = document.querySelector(`nav a[href="${hash}"]`);
+if (initial) initial.classList.add('active');
 </script>
 </body>
 </html>
