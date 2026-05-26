@@ -35,6 +35,7 @@
 
   /* ── Top header bar ─────────── */
   #top-header {
+    position: sticky; top: 0; z-index: 10;
     width: 100%; border-bottom: 1px solid var(--border);
     padding: 20px 60px;
     display: flex; align-items: center; gap: 12px;
@@ -55,7 +56,7 @@
     background: var(--bg-soft);
     border-right: 1px solid rgb(128 128 128 / 0.06);
     padding: 24px 60px 60px;
-    position: sticky; top:0; height: calc(100vh - 65px);
+    position: sticky; top: 65px; height: calc(100vh - 65px);
     overflow-y: auto;
     display: flex; flex-direction: column;
   }
