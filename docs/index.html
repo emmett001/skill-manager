@@ -25,9 +25,10 @@
   * { margin:0; padding:0; box-sizing:border-box; }
 
   body {
-    font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, 'Segoe UI', -apple-system, sans-serif;
+    font-size: 16px;
     background: var(--bg);
-    color: var(--text);
+    color: #3E3E3E;
     display: flex; flex-direction: column; min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -104,47 +105,47 @@
   }
   .content h1 {
     font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 30px; font-weight: 700; color: #171717;
+    font-size: 32px; font-weight: 700; color: #171717;
     letter-spacing: -0.02em; line-height: 1.3;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .content .subtitle {
-    font-size: 15px; color: var(--text-secondary);
+    font-size: 17px; color: var(--text-secondary);
     margin-bottom: 40px; line-height: 1.7;
   }
 
   section { margin-bottom: 56px; scroll-margin-top: 80px; }
   section h2 {
-    font-size: 20px; font-weight: 600;
+    font-size: 22px; font-weight: 600;
     letter-spacing: -0.02em; line-height: 1.4;
-    margin-bottom: 14px; padding-top: 12px;
+    margin-bottom: 16px; padding-top: 12px;
   }
   section h3 {
-    font-size: 15px; font-weight: 600;
+    font-size: 17px; font-weight: 600;
     margin: 24px 0 8px; line-height: 1.5;
   }
   section p {
-    font-size: 14px; color: var(--text-secondary);
-    line-height: 1.8; margin-bottom: 14px;
+    font-size: 16px; color: #3E3E3E;
+    line-height: 1.8; margin-bottom: 16px;
   }
 
   /* ── Table ───────────────────── */
   table {
     width: 100%; border-collapse: collapse;
-    font-size: 13.5px; margin: 10px 0 20px;
+    font-size: 15px; margin: 10px 0 20px;
   }
   th, td {
-    text-align: left; padding: 7px 12px;
+    text-align: left; padding: 8px 12px;
     border-bottom: 1px solid rgb(128 128 128 / 0.06);
   }
   th {
-    font-size: 11px; font-weight: 500;
+    font-size: 12px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.04em;
     color: var(--text-tertiary);
   }
   td:first-child {
     font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
-    font-size: 12px; font-weight: 500; color: var(--text);
+    font-size: 13px; font-weight: 500; color: var(--text);
   }
 
   /* ── Code ────────────────────── */
@@ -152,15 +153,15 @@
     background: var(--code-bg);
     border-radius: var(--radius);
     padding: 16px 20px; overflow-x: auto;
-    font-size: 13px; font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 14px; font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
     line-height: 1.7; margin: 8px 0 18px;
   }
   code {
     font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
-    font-size: 12.5px;
+    font-size: 14px;
     background: var(--code-bg); padding: 2px 5px; border-radius: 4px;
   }
-  pre code { background:none; padding:0; font-size:13px; }
+  pre code { background:none; padding:0; font-size:14px; }
 
   /* ── Architecture block ──────── */
   .arch-block {
