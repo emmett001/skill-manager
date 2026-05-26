@@ -69,9 +69,10 @@
     background-clip: padding-box;
   }
   nav::-webkit-scrollbar-thumb:hover { background: #4A4A4A; background-clip: padding-box; }
-  nav::-webkit-scrollbar-button { display: block; height: 30px; background: #FCFCFC; }
-  nav::-webkit-scrollbar-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
-  nav::-webkit-scrollbar-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
+  nav::-webkit-scrollbar-button:vertical:decrement,
+  nav::-webkit-scrollbar-button:vertical:increment { display: block; height: 28px; background: #FCFCFC; }
+  nav::-webkit-scrollbar-button:vertical:decrement::after,
+  nav::-webkit-scrollbar-button:vertical:increment::after { display: block; text-align: center; font-size: 10px; color: #999; }
   nav .logo {
     font-size: 13px; font-weight: 600;
     letter-spacing: -0.01em;
