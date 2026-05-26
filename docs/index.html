@@ -179,7 +179,7 @@
 <div id="body-wrap">
 <nav>
   <div class="nav-group">开始</div>
-  <a href="#quickstart">快速开始</a>
+  <a href="#quickstart" class="active">快速开始</a>
   <a href="#installation">安装</a>
   <div class="nav-group">功能</div>
   <a href="#agent-mgmt">Agent 管理</a>
@@ -343,5 +343,19 @@ mcp__skill-manager__get_gallery({})</code></pre>
 </div>
 </main>
 </div><!-- #body-wrap -->
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
 </body>
 </html>
