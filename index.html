@@ -704,7 +704,7 @@ function closeAddModal() { document.getElementById('addModal').classList.remove(
 async function confirmAdd() {
   const input = document.getElementById('addModalInput');
   const error = document.getElementById('addModalError');
-  const path = input.value.trim().replace(/^"|"$/g, '');
+  const path = input.value.trim().replace(/^[""']|[“”']$/g, '');
   if (!path) return;
   let result;
   if (addDialogType === 'skill') result = await api().add_skill(path);
