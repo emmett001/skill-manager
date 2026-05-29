@@ -771,6 +771,7 @@ if __name__ == "__main__":
         x=x, y=y,
         min_size=(900, 560),
         frameless=True,
+        resizable=True,
     )
     threading.Thread(target=configure_window, args=("Skill Manager", ICON_FILE), daemon=True).start()
     webview.start()
