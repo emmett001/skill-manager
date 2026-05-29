@@ -1,0 +1,14 @@
+[18:15:45] SetWindowPos hwnd=2295122 workarea=0,0 2560x1510
+[18:15:46] restored
+[18:15:48] SetWindowPos hwnd=2295122 workarea=0,0 2560x1510
+[18:15:49] restored
+[18:15:49] SetWindowPos hwnd=2295122 workarea=0,0 2560x1510
+[18:15:50] restored
+[18:15:50] SetWindowPos hwnd=2295122 workarea=0,0 2560x1510
+[18:16:09] restored
+[18:16:19] SetWindowPos hwnd=8854538 rcWork=0,0 2560x1510
+[18:16:23] restored
+[18:22:13] SetWindowPos hwnd=5702670 rcWork=0,0 2560x1510
+[18:22:15] restored
+[18:31:11] SetWindowPos hwnd=1902002 rcWork=0,0 2560x1510
+[18:31:12] restored
