@@ -2,6 +2,8 @@
 
 桌面端 AI Agent Skill 与 Plugin 管理工具。支持多 Agent、拖拽排序、自定义分组、MCP 远程操控。
 
+![主界面](screenshot.png)
+
 ## 运行
 
 ```bash
