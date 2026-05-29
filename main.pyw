@@ -675,14 +675,21 @@ class Api:
         if hasattr(w, '_is_maximized') and w._is_maximized:
             if hasattr(w, '_saved_rect') and w._saved_rect:
                 x, y, ww, wh = w._saved_rect
-                w.resize(ww, wh)
-                w.move(x, y)
+                if sys.platform == 'win32':
+                    import ctypes
+                    hwnd = ctypes.windll.user32.FindWindowW(None, "Skill Manager")
+                    if not hwnd: hwnd = ctypes.windll.user32.GetForegroundWindow()
+                    if hwnd:
+                        SWP_NOZORDER = 0x0004
+                        ctypes.windll.user32.SetWindowPos(hwnd, 0, x, y, ww, wh, SWP_NOZORDER)
+                else:
+                    w.resize(ww, wh)
+                    w.move(x, y)
                 del w._saved_rect
             else:
                 w.restore()
             w._is_maximized = False
-            with open(log_path, 'a', encoding='utf-8') as f:
-                f.write(f"[{now}] restored\n")
+            w.evaluate_js('document.querySelector(".win-ctrls button:nth-child(2)").innerHTML="&#xE922;"')
             return
         if sys.platform == 'win32':
             import ctypes
@@ -712,8 +719,7 @@ class Api:
                 ctypes.windll.user32.SetWindowPos(hwnd, HWND_TOP, rc.left, rc.top,
                     rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER | SWP_SHOWWINDOW)
                 w._is_maximized = True
-                with open(log_path, 'a', encoding='utf-8') as f:
-                    f.write(f"[{now}] SetWindowPos hwnd={hwnd} rcWork={rc.left},{rc.top} {rc.right-rc.left}x{rc.bottom-rc.top}\n")
+                w.evaluate_js('document.querySelector(".win-ctrls button:nth-child(2)").innerHTML="&#xE923;"')
                 return
             else:
                 with open(log_path, 'a', encoding='utf-8') as f:
