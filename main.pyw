@@ -669,20 +669,48 @@ class Api:
 
     def maximize_window(self):
         w = webview.windows[0]
+        import datetime
+        log_path = os.path.join(HERE, "max_log.txt")
+        now = datetime.datetime.now().strftime("%H:%M:%S")
         if hasattr(w, '_is_maximized') and w._is_maximized:
             w.restore()
             w._is_maximized = False
+            with open(log_path, 'a', encoding='utf-8') as f:
+                f.write(f"[{now}] restored\n")
             return
         if sys.platform == 'win32':
             import ctypes
+            from ctypes import wintypes
+            # Try multiple methods to get the window handle
             hwnd = ctypes.windll.user32.FindWindowW(None, "Skill Manager")
+            # Also try without title
+            if not hwnd:
+                hwnd = ctypes.windll.user32.GetForegroundWindow()
             if hwnd:
-                SW_MAXIMIZE = 3
-                ctypes.windll.user32.ShowWindow(hwnd, SW_MAXIMIZE)
+                monitor = ctypes.windll.user32.MonitorFromWindow(hwnd, 2)
+                class MONITORINFO(ctypes.Structure):
+                    _fields_ = [("cbSize", wintypes.DWORD), ("rcMonitor", wintypes.RECT),
+                                ("rcWork", wintypes.RECT), ("dwFlags", wintypes.DWORD)]
+                mi_info = MONITORINFO()
+                mi_info.cbSize = ctypes.sizeof(MONITORINFO)
+                ctypes.windll.user32.GetMonitorInfoW(monitor, ctypes.byref(mi_info))
+                rc = mi_info.rcWork
+                HWND_TOP = 0
+                SWP_NOZORDER = 0x0004
+                SWP_SHOWWINDOW = 0x0040
+                ctypes.windll.user32.SetWindowPos(hwnd, HWND_TOP, rc.left, rc.top,
+                    rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER | SWP_SHOWWINDOW)
                 w._is_maximized = True
+                with open(log_path, 'a', encoding='utf-8') as f:
+                    f.write(f"[{now}] SetWindowPos hwnd={hwnd} workarea={rc.left},{rc.top} {rc.right-rc.left}x{rc.bottom-rc.top}\n")
                 return
+            else:
+                with open(log_path, 'a', encoding='utf-8') as f:
+                    f.write(f"[{now}] No hwnd found!\n")
         w.maximize()
         w._is_maximized = True
+        with open(log_path, 'a', encoding='utf-8') as f:
+            f.write(f"[{now}] fallback w.maximize()\n")
 
     def close_window(self):
         webview.windows[0].destroy()
