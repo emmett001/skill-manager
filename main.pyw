@@ -673,7 +673,13 @@ class Api:
         log_path = os.path.join(HERE, "max_log.txt")
         now = datetime.datetime.now().strftime("%H:%M:%S")
         if hasattr(w, '_is_maximized') and w._is_maximized:
-            w.restore()
+            if hasattr(w, '_saved_rect') and w._saved_rect:
+                x, y, ww, wh = w._saved_rect
+                w.resize(ww, wh)
+                w.move(x, y)
+                del w._saved_rect
+            else:
+                w.restore()
             w._is_maximized = False
             with open(log_path, 'a', encoding='utf-8') as f:
                 f.write(f"[{now}] restored\n")
@@ -687,6 +693,11 @@ class Api:
             if not hwnd:
                 hwnd = ctypes.windll.user32.GetForegroundWindow()
             if hwnd:
+                # Save current rect before maximizing
+                cr = wintypes.RECT()
+                ctypes.windll.user32.GetWindowRect(hwnd, ctypes.byref(cr))
+                w._saved_rect = (cr.left, cr.top, cr.right - cr.left, cr.bottom - cr.top)
+                # Get work area
                 monitor = ctypes.windll.user32.MonitorFromWindow(hwnd, 2)
                 class MONITORINFO(ctypes.Structure):
                     _fields_ = [("cbSize", wintypes.DWORD), ("rcMonitor", wintypes.RECT),
@@ -702,15 +713,23 @@ class Api:
                     rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER | SWP_SHOWWINDOW)
                 w._is_maximized = True
                 with open(log_path, 'a', encoding='utf-8') as f:
-                    f.write(f"[{now}] SetWindowPos hwnd={hwnd} workarea={rc.left},{rc.top} {rc.right-rc.left}x{rc.bottom-rc.top}\n")
+                    f.write(f"[{now}] SetWindowPos hwnd={hwnd} rcWork={rc.left},{rc.top} {rc.right-rc.left}x{rc.bottom-rc.top}\n")
                 return
             else:
                 with open(log_path, 'a', encoding='utf-8') as f:
-                    f.write(f"[{now}] No hwnd found!\n")
+                    f.write(f"[{now}] No hwnd found\n")
         w.maximize()
         w._is_maximized = True
         with open(log_path, 'a', encoding='utf-8') as f:
             f.write(f"[{now}] fallback w.maximize()\n")
+        return
+
+    def test_log(self):
+        log_path = os.path.join(HERE, "max_log.txt")
+        import datetime
+        with open(log_path, 'a', encoding='utf-8') as f:
+            f.write(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] test_log called OK\n")
+        return "ok"
 
     def close_window(self):
         webview.windows[0].destroy()
