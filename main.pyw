@@ -672,17 +672,17 @@ class Api:
         if hasattr(w, '_is_maximized') and w._is_maximized:
             w.restore()
             w._is_maximized = False
-        elif sys.platform == 'win32':
+            return
+        if sys.platform == 'win32':
             import ctypes
-            from ctypes import wintypes
-            rc = wintypes.RECT()
-            SPI_GETWORKAREA = 0x0030
-            ctypes.windll.user32.SystemParametersInfoW(SPI_GETWORKAREA, 0, ctypes.byref(rc), 0)
-            w._is_maximized = True
-            w.resize(rc.right - rc.left, rc.bottom - rc.top)
-            w.move(rc.left, rc.top)
-        else:
-            w.maximize()
+            hwnd = ctypes.windll.user32.FindWindowW(None, "Skill Manager")
+            if hwnd:
+                SW_MAXIMIZE = 3
+                ctypes.windll.user32.ShowWindow(hwnd, SW_MAXIMIZE)
+                w._is_maximized = True
+                return
+        w.maximize()
+        w._is_maximized = True
 
     def close_window(self):
         webview.windows[0].destroy()
