@@ -774,4 +774,23 @@ if __name__ == "__main__":
         resizable=True,
     )
     threading.Thread(target=configure_window, args=("Skill Manager", ICON_FILE), daemon=True).start()
+
+    # Enable resize on frameless window by patching window style
+    def enable_resize():
+        import time, ctypes
+        time.sleep(0.5)
+        for _ in range(20):
+            hwnd = ctypes.windll.user32.FindWindowW(None, "Skill Manager")
+            if hwnd:
+                GWL_STYLE = -16
+                WS_THICKFRAME = 0x00040000
+                style = ctypes.windll.user32.GetWindowLongW(hwnd, GWL_STYLE)
+                ctypes.windll.user32.SetWindowLongW(hwnd, GWL_STYLE, style | WS_THICKFRAME)
+                SWP_FRAMECHANGED = 0x0020
+                ctypes.windll.user32.SetWindowPos(hwnd, 0, 0, 0, 0, 0,
+                    SWP_FRAMECHANGED | 0x0002 | 0x0001)  # SWP_NOMOVE | SWP_NOSIZE
+                break
+            time.sleep(0.3)
+
+    threading.Thread(target=enable_resize, daemon=True).start()
     webview.start()
