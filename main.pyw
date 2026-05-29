@@ -669,8 +669,18 @@ class Api:
 
     def maximize_window(self):
         w = webview.windows[0]
-        if hasattr(w, 'is_maximized') and w.is_maximized():
+        if hasattr(w, '_is_maximized') and w._is_maximized:
             w.restore()
+            w._is_maximized = False
+        elif sys.platform == 'win32':
+            import ctypes
+            from ctypes import wintypes
+            rc = wintypes.RECT()
+            SPI_GETWORKAREA = 0x0030
+            ctypes.windll.user32.SystemParametersInfoW(SPI_GETWORKAREA, 0, ctypes.byref(rc), 0)
+            w._is_maximized = True
+            w.resize(rc.right - rc.left, rc.bottom - rc.top)
+            w.move(rc.left, rc.top)
         else:
             w.maximize()
 
